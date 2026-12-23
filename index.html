@@ -68,8 +68,7 @@ input,select,button{background:#101d47}button:hover{border-color:#d9a441}
 .nav button{border-color:#5f82cf}#list button{background:none}#list button[aria-current=true]{background:#1f56c4;box-shadow:inset 0 0 0 1px #d9a441}
 .combo,.pick,.panel{border:1px solid #33508f}.num b{color:#ffe3a0}.who .face,.pick .face{box-shadow:0 0 0 2px #d9a441}
 .stars button{background:none}footer{background:#0b173b;border-top:1px solid #33508f}.go:disabled{opacity:.55}
-.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:14px 0}.tracks button,.tracks a{display:block;text-align:left;text-decoration:none;padding:10px 12px;border:1px solid #33508f;border-radius:6px;background:#101d47;color:inherit;line-height:1.35;height:auto}.tracks small{display:block;color:var(--dim)}.tracks [aria-pressed=true]{background:#1f56c4;border-color:#d9a441}
-#player{max-width:900px;margin:auto;padding:16px 16px 0}#player iframe{display:block;width:100%;max-width:420px;aspect-ratio:16/9;min-height:200px;border:0;border-radius:8px;background:#000}#player button{width:auto;margin-top:8px}
+#player{max-width:1200px;margin:auto;padding:16px}#player p{font-size:14px;color:var(--dim)}#player iframe{display:block;width:100%;max-width:356px;height:200px;border:0;border-radius:8px;background:#000}
 dialog{max-width:min(420px,calc(100vw - 32px));background:#14224f;color:var(--ink);border:2px solid #d9a441;border-radius:10px;padding:22px}dialog::backdrop{background:#040817c0}dialog h2{font-size:28px}dialog div{display:flex;gap:8px}
 #box{position:fixed;z-index:60;width:64px;height:64px;padding:0;border-radius:14px;border:2px solid #ffd36b;background:linear-gradient(#2a63d8,#0d1a42);box-shadow:0 4px 14px #000a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}#box svg{width:100%;height:100%;display:block;pointer-events:none}
 #mini{position:fixed;z-index:59;width:min(330px,calc(100vw - 16px));max-height:min(400px,calc(100dvh - 16px));overflow-y:auto;background:#14224f;border:2px solid #d9a441;border-radius:10px;padding:14px;box-shadow:0 8px 30px #000b}
@@ -90,7 +89,6 @@ html{background:#070d24}body{background:none}
 @keyframes rise{15%{opacity:.9}70%{opacity:.6}to{transform:translate(9vw,-105vh) scale(.4);opacity:0}}
 header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173bb3}
 @media(prefers-reduced-motion:reduce){#sky i{animation:none!important}}
-#player audio{display:block;width:100%;max-width:420px}#player strong{display:block;margin-bottom:8px}
 #box{left:0;top:0;will-change:transform}#box svg{border-radius:12px}#box.held{cursor:grabbing;box-shadow:0 14px 34px #000c,0 0 26px #ffd36b88}
 .ghost{position:fixed;left:0;top:0;z-index:58;width:64px;height:64px;border-radius:14px;background:#5f9dff;pointer-events:none;opacity:0}
 #boxvid{position:fixed;left:0;bottom:0;width:8px;height:8px;opacity:.02;pointer-events:none;z-index:1}
@@ -98,11 +96,10 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 </style></head><body>
 <div id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="r"></i><i class="v"></i></div>
 <header><h1>MLBB hero book</h1><p id="prog">Loading heroes…</p>
-<nav class="nav" aria-label="Views"><button data-view="heroes">Heroes</button><button data-view="find-hero">Find my hero</button><button data-view="ask-ai">Ask the AI</button><button data-view="music">Music</button><button data-view="connection">Connection</button></nav><div class="tools" id="tools"><input id="find" type="search" placeholder="Search heroes" aria-label="Search heroes">
+<nav class="nav" aria-label="Views"><button data-view="heroes">Heroes</button><button data-view="find-hero">Find my hero</button><button data-view="ask-ai">Ask the AI</button><button data-view="connection">Connection</button><button id="mus" aria-pressed="false">Music</button></nav><div class="tools" id="tools"><input id="find" type="search" placeholder="Search heroes" aria-label="Search heroes">
 <select id="role" aria-label="Role"><option value="">All roles</option><option>Tank</option><option>Fighter</option><option>Assassin</option><option>Mage</option><option>Marksman</option><option>Support</option></select>
 <select id="lane" aria-label="Lane"><option value="">All lanes</option><option>Exp</option><option>Jungle</option><option>Mid</option><option>Gold</option><option>Roam</option></select>
 <select id="sort" aria-label="Sort"><option value="name">A to Z</option><option value="hard">Easiest first</option><option value="win">Highest win rate</option></select></div></header>
-<div id="player" hidden></div>
 <main><nav id="list" aria-label="Heroes"></nav><article id="hero" tabindex="-1"></article></main>
 <section class="view" id="find-hero" hidden><h2>Find my hero</h2><p>Pick your rank, stars and style. You get three heroes that win at your level.</p>
 <div class="form"><label>Rank<select id="rank"></select></label><label id="divwrap">Division<select id="div"></select></label>
@@ -113,12 +110,11 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 <button class="go wide" id="fgo">Find my heroes</button><div id="fout" aria-live="polite"></div></section>
 <section class="view" id="ask-ai" hidden><h2>Ask the AI</h2><p>Ask about heroes, counters, combos, builds and strategy. It only answers Mobile Legends questions, and it can be wrong, so check anything important in game.</p>
 <div id="log" aria-live="polite"></div><div class="ideas" id="ideas"></div><form class="ask" id="askform"><input id="q" maxlength="600" autocomplete="off" aria-label="Your question" placeholder="Who counters Fanny?"><button class="go wide" id="send">Ask</button></form><p class="note" id="ainote"></p></section>
-<section class="view" id="music" hidden><h2>Music</h2><p id="musicnote"></p><div class="tracks" id="tracks"></div>
-<h3>Theme music</h3><p>Two tracks made for this page. They play on both versions.</p><div class="tracks" id="themes"><button data-theme-track="battle" aria-pressed="false">Battle theme<small>Drums and strings</small></button><button data-theme-track="calm" aria-pressed="false">Lobby theme<small>Slow and calm</small></button></div></section>
 <section class="view" id="connection" hidden><h2>Connection</h2><p>Connect turns on a floating box. Drag it and it glides to where you send it. Taps do nothing at first. Press and hold it to open the hero helper, or tap it twice to remove it.</p>
 <button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p><h3>Float over other apps</h3><p>This sends the box out as a small floating video that stays on screen when you leave the website, including over other apps.</p><button class="go wide" id="outside">Float outside the website</button><p id="outstate" aria-live="polite"></p><p class="note">Outside the website, drag the box with your finger and press its X to close it. It shows the icon only. It does not link to your MLBB account or change the game.</p></section>
 <dialog id="sure" aria-labelledby="sureh"><h2 id="sureh">Are you sure?</h2><p>This turns on the floating box and also tries to float it outside the website. You can remove it any time.</p><div><button class="go" id="yes">Yes, connect</button><button id="no">No</button></div></dialog>
 <video id="boxvid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="box.mp4" type="video/mp4"><source src="box.webm" type="video/webm"></video>
+<div id="player"><p>Music: <a href="https://www.youtube.com/watch?v=3QR1crBsHgc" target="_blank" rel="noopener">Together by S.T.U.N.</a>, by Mobile Legends: Bang Bang on YouTube</p><div id="yt"></div></div>
 <footer><p>Win, pick and ban rates cover all ranks, measured 22 December 2026 on patch 2.2.38. Rates for rarely picked heroes swing more. Matchup points show how far win rate moves against, or alongside, that hero.</p>
 <p>Difficulty is the game's rating out of 10. "Alt" means a transformed or second version of a skill. Learned ticks are saved in this browser only.</p>
 <p>Data: <a href="https://mlbbdex.com">MLBBDex</a>, <a href="https://mobilelegends.fandom.com">Mobile Legends Wiki</a> (skill text, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>), <a href="https://arena.rone.dev">Rone Arena</a> and <a href="https://github.com/nooryoosuf/mlbb-codex">MLBB Codex</a>, reformatted. Hero, skill and item icons are the property of Moonton. Fan-made and not affiliated with Moonton.</p></footer>
@@ -155,7 +151,7 @@ const show=()=>{stop();const h=by[cur];if(!h)return;const n=h.notes;
 const open=(g,scroll)=>{cur=g;list();show();const b=$('list').querySelector('[aria-current=true]'),L=$('list');
  if(b){L.scrollTop=b.offsetTop-L.offsetTop-80;L.scrollLeft=b.offsetLeft-L.offsetLeft-40}
  if(scroll&&$('hero').getBoundingClientRect().top<0)$('hero').scrollIntoView()};
-const VIEWS=['find-hero','ask-ai','music','connection'];
+const VIEWS=['find-hero','ask-ai','connection'];
 const route=()=>{const g=location.hash.slice(1),w=VIEWS.includes(g)?g:'heroes';stop();
  for(const v of VIEWS)$(v).hidden=v!=w;document.querySelector('main').hidden=$('tools').hidden=w!='heroes';
  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-current',b.dataset.view==w);
@@ -249,21 +245,25 @@ const ask=async q=>{q=q.trim();if(!q||busy)return;chat.push({role:'user',content
  catch(e){a.content=e?.text||(busy.signal.aborted?'Stopped.':why(e)+' Here is the built-in guide instead:\n\n'+guide(q))}finally{busy=null;drawC()}};
 $('askform').onsubmit=e=>{e.preventDefault();busy?busy.abort():ask($('q').value)};$('ideas').onclick=e=>{const b=e.target.closest('[data-idea]');if(b){$('q').value=b.textContent;ask(b.textContent)}};
 drawF();drawC();
-// Music
-const NCS=[['C5fLxtJH2Qs','Royalty','Egzod, Maestro Chives, Neoni'],['3nQNiWdeH2Q','Heroes Tonight','Janji, Johnning'],['J2X5mJ3HDYE','Invincible','DEAF KEV'],['LHvYrn3FAgI','Superhero','Unknown Brain, Chris Linton'],['yJg-Y5byMMw','Mortals','Warriyo, Laura Brehm'],['jK2aIUmmdP4','My Heart','Different Heaven, EH!DE']],EMB=self===top&&location.protocol.startsWith('http');
-let track='';const drawM=()=>{$('musicnote').textContent=EMB?'Pick an NCS track. It plays in the YouTube player at the top while you browse. Press the red play button in the player to start it.':'NCS tracks open on YouTube from here. On the website version they play inside the page.';
- $('tracks').innerHTML=NCS.map(([v,n,a])=>EMB?`<button data-track="${v}" aria-pressed="${v==track}">${n}<small>${a} [NCS Release]</small></button>`:`<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${n}<small>${a} [NCS Release]</small></a>`).join('')};
-const noTrack=()=>{track='';$('player').hidden=true;$('player').replaceChildren();drawM()};
-$('tracks').onclick=e=>{const b=e.target.closest('[data-track]');if(!b)return;const v=b.dataset.track;if(v==track)return noTrack();quiet();track=v;const i=NCS.findIndex(x=>x[0]==v),o=[...NCS.slice(i+1),...NCS.slice(0,i+1)].map(x=>x[0]).join(',');
- $('player').innerHTML=`<p>Press play in the video to start the music.</p><iframe title="NCS music player" src="https://www.youtube.com/embed/${v}?playsinline=1&loop=1&playlist=${o}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="note">Music provided by <a href="https://ncs.io" target="_blank" rel="noopener">NoCopyrightSounds</a></p><button id="mstop">Stop music</button>`;$('player').hidden=false;$('mstop').onclick=noTrack;drawM();$('player').scrollIntoView({block:'center'})};
-let theme='',au=null;
-const drawT=()=>{for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.themeTrack==theme)};
-const quiet=()=>{if(au){au.pause();au.removeAttribute('src');au.load();au=null}theme='';drawT()};
-$('themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.themeTrack;if(k==theme){quiet();return noTrack()}quiet();noTrack();theme=k;drawT();
- const a=au=document.createElement('audio');a.controls=true;a.loop=true;a.src=k+'.mp3';const n=document.createElement('strong'),name=b.firstChild.textContent;n.textContent='Loading '+name+'…';$('player').replaceChildren(n,a);$('player').hidden=false;
- a.onplaying=()=>{n.textContent='Playing '+name};a.onpause=()=>{n.textContent=name+' is paused'};a.onerror=()=>{if(au==a)n.textContent='The music file did not load. Check your connection and tap the track again.'};
- a.play().catch(x=>{if(au==a&&x.name!='AbortError'&&!a.error)n.textContent='Your browser stopped the music. Press play here to start it.'});
- try{navigator.mediaSession.metadata=new MediaMetadata({title:name,artist:'MLBB hero book'})}catch{}};
+// Music: one song, the official YouTube upload, on a loop
+const SONG='3QR1crBsHgc',EMB=self===top&&location.protocol.startsWith('http');
+let want=true,yt=null,ready=false,st=-1,since=0,broken=false;try{want=localStorage.getItem('mlbb-music')!='off'}catch{}
+const loud=()=>ready&&st==1&&!yt.isMuted();
+const musUI=()=>{const on=want&&loud();$('mus').textContent=!EMB?'Play music on YouTube':broken?'Music unavailable':on?'Music on':want?'Tap to start music':'Music off';$('mus').setAttribute('aria-pressed',on)};
+const kick=()=>{if(!ready||broken||!want||loud())return;yt.unMute();yt.setVolume(60);yt.playVideo();setTimeout(musUI,400)};
+const setWant=v=>{want=v;try{localStorage.setItem('mlbb-music',v?'on':'off')}catch{}};
+$('mus').onclick=()=>{if(!EMB||broken){window.open('https://www.youtube.com/watch?v='+SONG,'_blank','noopener');return}
+ if(want&&loud()){setWant(false);yt.pauseVideo()}else{setWant(true);kick();setTimeout(()=>{if(want&&!loud())$('player').scrollIntoView({block:'center'})},2500)}musUI()};
+// Browsers block sound until the first tap, so any tap starts it
+document.addEventListener('click',e=>{if(!e.target.closest('#mus'))kick()},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+if(EMB){window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONG,playerVars:{playsinline:1,loop:1,playlist:SONG,rel:0},events:{
+ onReady:()=>{ready=true;yt.getIframe().title='Together by S.T.U.N.';if(want){kick();setTimeout(()=>{if(want&&st!=1&&st!=3){yt.mute();yt.playVideo()}},2000)}musUI()},
+ onStateChange:e=>{const was=st;st=e.data;if(st==0){yt.seekTo(0);yt.playVideo()}if(st==1){since=Date.now();if(!want)setWant(true)}
+  if(st==2&&was==1&&!document.hidden&&!yt.isMuted()&&Date.now()-since>3000)want=false;musUI()},
+ onError:()=>{broken=true;musUI()}}})};
+ const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{broken=true;musUI()};document.head.append(s)}
+musUI();
 // Floating helper box
 const store=v=>{try{v?localStorage.setItem('mlbb-box',JSON.stringify(v)):localStorage.removeItem('mlbb-box')}catch{}};
 let box=null,mini=null,pos=null;
@@ -315,7 +315,7 @@ const warm=()=>{if(location.hash=='#connection'&&vid.preload=='none'){vid.preloa
 for(let i=0;i<16;i++){const e=document.createElement('i');e.className='e';e.style.cssText=`left:${(i*61.8)%100}%;animation-duration:${11+i*7%13}s;animation-delay:-${i*3.7%20}s;scale:${.5+i*3%7/8}`;$('sky').append(e)}
 $('connect').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();mkbox();floatOut()};addEventListener('resize',place);
 try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(s.x)&&isFinite(s.y))mkbox({x:+s.x,y:+s.y})}catch{}
-conState();drawM();
+conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
 fetch('heroes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]));route()})
 .catch(()=>{$('prog').textContent='The hero data did not load. Reload the page to try again.'});

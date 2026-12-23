@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>MLBB hero book</title>
-<meta name="claude:search" content="A Mobile Legends: Bang Bang hero reference covering all 134 heroes one at a time. Search or filter by role and lane, open a hero to see button-by-button combos, skills, counters, partners and a popular build, then tick the hero off as learned. It has a floating helper box you can drag, with picks, bans, combos, counters, builds, skills, a video guide for every hero, team picks, hero comparison, a quiz and notes, and a tutorial video. A finder suggests heroes for your rank and stars, and an AI chat answers questions about the game. Skill icons light up in order when a combo is played. Navy, bright blue and gold with hero portraits. Also known as a hero guide, counter list or combo sheet.">
+<meta name="claude:search" content="A Mobile Legends: Bang Bang hero reference covering all 134 heroes one at a time. Search or filter by role and lane, open a hero to see button-by-button combos, skills, counters, partners and a popular build, then tick the hero off as learned. It has a floating helper box you can drag, with picks, bans, combos, counters, builds, skills, real gameplay videos for every hero, team picks, hero comparison, a quiz and notes, and a tutorial video. A finder suggests heroes for your rank and stars, and an AI chat answers questions about the game. Skill icons light up in order when a combo is played. Navy, bright blue and gold with hero portraits. Also known as a hero guide, counter list or combo sheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="heroes.json?v=4" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="heroes.json?v=5" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#071f20);--ink:light-dark(#0b2627,#e9f5f2);--dim:light-dark(#48605f,#a3bfbb);--line:light-dark(#d3dfdc,#1f4142);--soft:light-dark(#e6f2ef,#0e2e2f);--top:#0b4446;--hot:light-dark(#c8234a,#ff7d98);--btn:light-dark(#0b4446,#16595b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -68,6 +68,7 @@ input,select,button{background:#101d47}button:hover{border-color:#d9a441}
 .nav button{border-color:#5f82cf}#list button{background:none}#list button[aria-current=true]{background:#1f56c4;box-shadow:inset 0 0 0 1px #d9a441}
 .combo,.pick,.panel{border:1px solid #33508f}.num b{color:#ffe3a0}.who .face,.pick .face{box-shadow:0 0 0 2px #d9a441}
 .stars button{background:none}footer{background:#0b173b;border-top:1px solid #33508f}.go:disabled{opacity:.55}
+.reels{display:grid;gap:10px;margin:14px 0}.reel button.rl,.reel a.rl{display:flex;gap:12px;align-items:center;width:100%;min-height:76px;padding:8px;text-align:left;text-decoration:none;color:inherit;border:1px solid #33508f;border-radius:10px;background:#14224f}.reel img{width:106px;height:60px;object-fit:cover;border-radius:6px;background:#0b1740;flex:none}.reel b{display:block;color:#ffe3a0}.reel small{display:block;font-size:14px;color:var(--dim);overflow-wrap:anywhere}.reel iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:2px solid #d9a441;border-radius:12px;background:#000}.reel.tall iframe{max-width:300px;aspect-ratio:9/16}.reel .rl[hidden]{display:none}.reel p{margin:8px 0}
 #player{max-width:1200px;margin:auto;padding:16px}#player p{font-size:14px;color:var(--dim)}#player iframe{display:block;width:100%;max-width:356px;height:200px;border:0;border-radius:8px;background:#000}
 dialog{max-width:min(420px,calc(100vw - 32px));background:#14224f;color:var(--ink);border:2px solid #d9a441;border-radius:10px;padding:22px}dialog::backdrop{background:#040817c0}dialog h2{font-size:28px}dialog div{display:flex;gap:8px}
 #box{position:fixed;z-index:60;width:64px;height:64px;padding:0;border-radius:14px;border:2px solid #ffd36b;background:linear-gradient(#2a63d8,#0d1a42);box-shadow:0 4px 14px #000a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}#box svg{width:100%;height:100%;display:block;pointer-events:none}
@@ -92,7 +93,7 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 @media(prefers-reduced-motion:reduce){#sky i{animation:none!important}}
 #box{left:0;top:0;will-change:transform}#box svg{border-radius:12px}#box.held{cursor:grabbing;box-shadow:0 14px 34px #000c,0 0 26px #ffd36b88}
 .ghost{position:fixed;left:0;top:0;z-index:58;width:64px;height:64px;border-radius:14px;background:#5f9dff;pointer-events:none;opacity:0}
-.guide,#tut{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:12px;border:2px solid #d9a441;background:#0b1740;margin:14px 0}
+#tut{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:12px;border:2px solid #d9a441;background:#0b1740;margin:14px 0}
 #mini{width:min(370px,calc(100vw - 16px));max-height:min(540px,calc(100dvh - 88px));padding:0 12px 12px}
 #mini .bar{position:sticky;top:0;z-index:2;background:#14224f;margin:0 -12px;padding:8px 12px;border-bottom:1px solid #33508f}#mini .bar div{display:flex;justify-content:space-between;align-items:center}#mini .bar button{width:auto}
 #mini #mx{width:44px;padding:0;border:0;background:none;font-size:24px}#mini .bar .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#mini .tabs button{width:100%;padding:0 4px;font-size:15px}#mini .tabs [aria-pressed=true]{background:linear-gradient(#ffe29a,#d99b34);color:#2a1a02;font-weight:600}
@@ -145,24 +146,30 @@ const play=c=>{const on=c.classList.contains('play');stop();if(on)return;const k
  const step=()=>{ks[i-1]?.classList.remove('now');if(i>=ks.length)return stop();ks[i++].classList.add('now')};step();timer=setInterval(step,800)};
 const links=(a,sign)=>`<div class="links">${a.filter(x=>by[x[0]]).map(([g,n])=>`<button data-go="${esc(g)}">${ic('h',by[g].ic,'face')}${esc(by[g].name)} <small>${n>0?'+':''}${n.toFixed(1)}</small></button>`).join('')}</div>`;
 const side=(t,note,a)=>`<div><h3>${t}</h3>${note?`<p>${esc(note)}</p>`:''}${links(a)}</div>`;
-document.addEventListener('play',e=>{for(const v of document.querySelectorAll('video'))if(v!=e.target)v.pause()},true);
-const film=h=>!EMB?`<p><a href="https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/?v=4#${esc(h.id)}" target="_blank" rel="noopener">Watch ${esc(h.name)}'s video on the website</a></p>`:`<video class="guide" controls playsinline preload="none" poster="videos/${esc(h.id)}.jpg" src="videos/${esc(h.id)}.mp4" aria-label="${esc(h.name)} skills and combos video, no speech"></video><p class="note">Shows every skill, combo, matchup and build step by step. Made from game data, not match footage.</p>`;
+// Real gameplay videos: played by YouTube, credited to their channels
+const REEL={clip:'Combo clip',guide:'Full guide',off:'Official MLBB video'};
+const film=h=>`<div class="reels">${(h.vid||[]).map(([k,id,ti,ch,len,tall])=>{const x=`${EMB?`<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<span><b>${REEL[k]}, ${esc(len)}</b><small>${esc(ti)}</small><small>By ${esc(ch)} on YouTube</small></span>`,u='https://www.youtube.com/watch?v='+esc(id);return`<div class="reel${tall?' tall':''}">${EMB?`<button type="button" class="rl" data-reel="${esc(id)}">${x}</button>`:`<a class="rl" href="${u}" target="_blank" rel="noopener">${x}</a>`}</div>`}).join('')}</div>`;
+const hush=()=>own(!!document.querySelector('.reel iframe')||!tut.paused);
+const endReel=()=>{for(const f of document.querySelectorAll('.reel iframe')){const r=f.closest('.reel');r.querySelector('.play').remove();r.querySelector('.rl').hidden=false}hush()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-unreel]')){endReel();return}const b=e.target.closest('[data-reel]');if(!b)return;endReel();tut.pause();const id=b.dataset.reel,d=document.createElement('div');d.className='play';
+ d.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(b.querySelector('small').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><button type="button" data-unreel>Close video</button> <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube</a></p><p class="note" role="status"></p>`;
+ b.hidden=true;b.after(d);hush();if(window.YT?.Player)new YT.Player(d.querySelector('iframe'),{events:{onStateChange:x=>{if(x.data==0&&d.isConnected)endReel()},onError:()=>{d.querySelector('.note').textContent='This video cannot play here. Tap Open on YouTube.'}}})});
 const show=()=>{stop();const h=by[cur];if(!h)return;const n=h.notes;
  $('hero').innerHTML=`<div class="head"><div class="who">${ic('h',h.ic,'face')}<div><h2>${esc(h.name)}</h2><div class="dim">${esc(h.title)}. ${esc(h.roles.join(', '))}, ${esc(h.lanes.join(' or '))} lane</div></div></div>
  <div class="acts"><button data-done>${done.has(h.id)?'Mark not learned':'Mark learned'}</button><button class="go" data-next>Next hero</button></div></div>
  <div class="nums">${[['Win rate',h.win.toFixed(1)+'%'],['Pick rate',h.pick.toFixed(1)+'%'],['Ban rate',h.ban.toFixed(1)+'%'],['Difficulty',h.hard?h.hard+'/10':'Unrated']].map(x=>`<div class="num"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
- ${h.sum?`<p>${esc(h.sum)}</p>`:''}<h3>Video guide</h3>${film(h)}<h3>Combos</h3>
+ ${h.sum?`<p>${esc(h.sum)}</p>`:''}<h3>Real gameplay videos</h3>${film(h)}<h3>Combos</h3>
  ${h.combos.map(c=>`<section class="combo"><header><strong>${esc(c.t)}</strong><button data-play>Play combo</button></header>${c.adv?'<p class="note">Practice idea, not confirmed in a real match. Try it in practice mode.</p>':''}<ol class="keys">${c.s.map(key).join('')}</ol><p>${esc(c.d)}</p></section>`).join('')}
  <div class="two">${side('Good against',n.strong,h.beats)}${side('Struggles against',n.weak,h.loses)}</div>
  ${side('Best partners',n.assist,h.mates)}
  ${h.plus.length?`<div class="two"><div><h3>Strengths</h3><ul class="pl">${h.plus.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h3>Weaknesses</h3><ul class="pl">${h.minus.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>`:''}
  <h3>Most played builds</h3><dl>${h.builds.map(b=>`<dt>${esc(b.lane)} lane</dt><dd><div class="items">${b.items.map((n,i)=>`<span>${ic('i',b.ii[i])}${esc(n)}</span>`).join('')}${b.spell?`<span>${ic('i',b.si)}${esc(b.spell)}</span>`:''}</div>${esc(b.emblem)} emblem (${esc((b.talents||[]).join(', '))}). Wins ${b.winRate.toFixed(1)}% of games. Core items only; add boots and defence to suit.</dd>`).join('')}</dl>
  <h3>Skills</h3><dl>${h.skills.map((k,i)=>`<div class="sk">${ic('s',k[3])||'<span class="ic"></span>'}<div><dt>${i?'':'Passive: '}${esc(k[0])}${k[2]?` <span class="dim">${esc(k[2])}s cooldown at level 1</span>`:''}</dt><dd>${esc(k[1])}</dd></div></div>`).join('')}</dl>`};
-const open=(g,scroll)=>{cur=g;list();show();const b=$('list').querySelector('[aria-current=true]'),L=$('list');
+const open=(g,scroll)=>{cur=g;list();show();hush();const b=$('list').querySelector('[aria-current=true]'),L=$('list');
  if(b){L.scrollTop=b.offsetTop-L.offsetTop-80;L.scrollLeft=b.offsetLeft-L.offsetLeft-40}
  if(scroll&&$('hero').getBoundingClientRect().top<0)$('hero').scrollIntoView()};
 const VIEWS=['find-hero','ask-ai','connection'];
-const route=()=>{const g=location.hash.slice(1),w=VIEWS.includes(g)?g:'heroes';stop();if(w!='heroes')$('hero').querySelector('video')?.pause();
+const route=()=>{const g=location.hash.slice(1),w=VIEWS.includes(g)?g:'heroes';stop();endReel();
  for(const v of VIEWS)$(v).hidden=v!=w;document.querySelector('main').hidden=$('tools').hidden=w!='heroes';
  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-current',b.dataset.view==w);
  if(w!='heroes'){scrollTo(0,0);return}if(!all.length)return;open(by[g]?g:(shown().find(h=>!done.has(h.id))||all[0]).id,true)};
@@ -266,7 +273,7 @@ const setWant=v=>{want=v;try{localStorage.setItem('mlbb-music',v?'on':'off')}cat
 $('mus').onclick=()=>{if(!EMB||broken){window.open('https://www.youtube.com/watch?v='+SONG,'_blank','noopener');return}
  if(want&&loud()){setWant(false);yt.pauseVideo()}else{setWant(true);kick();setTimeout(()=>{if(want&&!loud())$('player').scrollIntoView({block:'center'})},2500)}musUI()};
 // Browsers block sound until the first tap, so any tap starts it
-document.addEventListener('click',e=>{if(!e.target.closest('#mus,#tut'))kick()},true);
+document.addEventListener('click',e=>{if(!e.target.closest('#mus,#tut,.reel'))kick()},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 if(EMB){window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONG,playerVars:{playsinline:1,loop:1,playlist:SONG,rel:0},events:{
  onReady:()=>{ready=true;yt.getIframe().title='Together by S.T.U.N.';if(want){kick();setTimeout(()=>{if(want&&!quietNow&&st!=1&&st!=3){yt.mute();yt.playVideo()}},2000)}musUI()},
@@ -291,12 +298,12 @@ const paint=(vx=0,vy=0)=>{const sp=Math.min(1,Math.hypot(vx,vy)/1600);box.style.
 const tick=n=>{raf=0;if(!box)return;const dt=Math.min(.04,(n-last)/1000||.016);last=n;const k=1-Math.exp(-dt*(held?13:5)),dx=(tgt.x-pos.x)*k,dy=(tgt.y-pos.y)*k;pos={x:pos.x+dx,y:pos.y+dy};
  if(!held&&Math.hypot(tgt.x-pos.x,tgt.y-pos.y)<.4){pos={...tgt};trail=[];paint();return}paint(dx/dt,dy/dt);raf=requestAnimationFrame(tick)};
 const place=()=>{if(!box)return;tgt=fit(tgt);if(calmM.matches){pos={...tgt};paint();return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
-const shut=()=>{if(mini)stop();mini?.remove();mini=null;box?.setAttribute('aria-expanded','false')};
+const shut=()=>{if(mini)stop();mini?.remove();mini=null;hush();box?.setAttribute('aria-expanded','false')};
 const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState()};
 let foes=[],dlane='';
 const edge=(x,e)=>{const f=(a,b)=>[...a.beats,...a.loses].find(y=>y[0]==b.id)?.[1],v=f(x,e),w=f(e,x);return v??(w==null?0:-w)};
 const draft=()=>{const E=foes.map(g=>by[g]).filter(Boolean),t=tier();return all.filter(h=>!foes.includes(h.id)&&(!dlane||h.lanes.includes(dlane))).map(h=>{const m=E.map(e=>[e,edge(h,e)]);return{h,m,v:score(h,t)+m.reduce((s,x)=>s+x[1],0)*1.5}}).sort((a,b)=>b.v-a.v).slice(0,5)};
-const TABS=['Pick','Ban','Combos','Counters','Build','Skills','Ask','More'],MORE={Video:'Skills and combos video for each hero',Team:'Best heroes to go with your teammates',Top:'Best heroes for each role',Versus:'Compare two heroes',Quiz:'Guess the counter',Saved:'Your heroes and notes',Style:'Change how the box looks'},TN={epic:'Epic',legend:'Legend',mythic:'Mythic',honor:'Mythical Honor',glory:'Mythical Glory'};let mtab='Pick',mhero='',mq='',ma='';
+const TABS=['Pick','Ban','Combos','Counters','Build','Skills','Ask','More'],MORE={Video:'Real gameplay and combos for each hero',Team:'Best heroes to go with your teammates',Top:'Best heroes for each role',Versus:'Compare two heroes',Quiz:'Guess the counter',Saved:'Your heroes and notes',Style:'Change how the box looks'},TN={epic:'Epic',legend:'Legend',mythic:'Mythic',honor:'Mythical Honor',glory:'Mythical Glory'};let mtab='Pick',mhero='',mq='',ma='';
 const opts=(first,skip=[])=>`<option value="">${first}</option>`+[...all].sort((a,b)=>a.name.localeCompare(b.name)).filter(h=>!skip.includes(h.id)).map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
 const row=(h,txt)=>`<li><button type="button" data-go="${esc(h.id)}">${ic('h',h.ic,'face')}<span><strong>${esc(h.name)}</strong><small>${txt}</small></span></button></li>`;
 const VIEW={
@@ -325,13 +332,13 @@ Style:()=>`<h3>Colour</h3><div class="chips">${Object.keys(COLOR).map(x=>`<butto
 const drawM=()=>{if(!mini)return;stop();const B=mini.querySelector('.body');for(const b of mini.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab==mtab||b.dataset.tab=='More'&&mtab in MORE);
  if(!all.length){B.innerHTML='<p>Heroes are still loading…</p>';place();return}
  const need=VIEW[mtab].length;if(!by[mhero])mhero=by[cur]?cur:[...all].sort((a,b)=>a.name.localeCompare(b.name))[0].id;const h=by[mhero];
- B.innerHTML=(mtab in MORE?`<button type="button" class="back" data-tab="More">‹ All tools</button><h3>${mtab}</h3>`:'')+(need?`<select id="mh" aria-label="Hero">${opts('Choose a hero')}</select>`:'')+VIEW[mtab](h)+(need?`<button type="button" class="go wide full" data-full>Open ${esc(h.name)}'s page</button><button type="button" class="wide full" data-save aria-pressed="${saved.includes(mhero)}">${saved.includes(mhero)?'Remove from saved':'Save hero'}</button>`:'');if(need)B.querySelector('#mh').value=mhero;if(mtab=='Versus'){B.querySelector('#va').value=va;B.querySelector('#vb').value=vb}mini.scrollTop=0;room();place()};
+ B.innerHTML=(mtab in MORE?`<button type="button" class="back" data-tab="More">‹ All tools</button><h3>${mtab}</h3>`:'')+(need?`<select id="mh" aria-label="Hero">${opts('Choose a hero')}</select>`:'')+VIEW[mtab](h)+(need?`<button type="button" class="go wide full" data-full>Open ${esc(h.name)}'s page</button><button type="button" class="wide full" data-save aria-pressed="${saved.includes(mhero)}">${saved.includes(mhero)?'Remove from saved':'Save hero'}</button>`:'');if(need)B.querySelector('#mh').value=mhero;if(mtab=='Versus'){B.querySelector('#va').value=va;B.querySelector('#vb').value=vb}mini.scrollTop=0;room();place();hush()};
 const mopen=()=>{mini=document.createElement('div');mini.id='mini';mini.setAttribute('role','dialog');mini.setAttribute('aria-label','Hero helper');
  mini.innerHTML=`<div class="bar"><div><strong>Hero helper</strong><button type="button" id="mx" aria-label="Close helper">×</button></div><div class="tabs">${TABS.map(x=>`<button type="button" data-tab="${x}">${x}</button>`).join('')}</div></div><div class="body"></div>`;
  const askM=q=>{if(!q.trim())return;mq=q;ma=guide(q);drawM()};
  mini.onsubmit=e=>{e.preventDefault();askM(mini.querySelector('#miniq').value)};
  mini.onchange=e=>{const i=e.target.id,v=e.target.value;if(i=='dfoe'){if(v&&foes.length<5)foes.push(v)}else if(i=='dlane')dlane=v;else if(i=='mh'){if(v)mhero=v}else if(i=='dteam'){if(v&&team.length<4)team.push(v)}else if(i=='dtop')trole=v;else if(i=='va')va=v;else if(i=='vb')vb=v;else return;drawM()};
- mini.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('play' in d)return;e.stopPropagation();
+ mini.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('play' in d||'reel' in d||'unreel' in d)return;e.stopPropagation();
   if(b.id=='mx'){shut();box.focus()}else if(d.tab){mtab=d.tab;drawM();}else if(d.go){mhero=d.go;mtab=mtab=='Ban'||mtab=='Counters'?'Counters':'Combos';drawM()}
   else if(d.rm){foes=foes.filter(g=>g!=d.rm);drawM()}else if('clear' in d){foes=[];drawM()}else if('mini' in d)askM(b.textContent);else if('full' in d){shut();go(mhero);return}
   else if('save' in d){saved=saved.includes(mhero)?saved.filter(g=>g!=mhero):[...saved,mhero];keep('mlbb-saved',saved);const on=saved.includes(mhero);b.textContent=on?'Remove from saved':'Save hero';b.setAttribute('aria-pressed',on)}
@@ -357,7 +364,7 @@ const mkbox=p=>{if(box)return;tgt=fit(p||{x:document.documentElement.clientWidth
  document.body.append(box);dress();paint();place();store(tgt);conState()};
 // Tutorial: the song stops while it plays
 const tut=$('tut'),SITE='https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/#connection';
-tut.onplay=()=>own(true);tut.onpause=tut.onended=()=>own(false);tut.onerror=()=>{own(false);$('copied').textContent='The video did not load. Reload the page to try again.'};
+tut.onplay=()=>{endReel();own(true)};tut.onpause=tut.onended=()=>own(false);tut.onerror=()=>{own(false);$('copied').textContent='The video did not load. Reload the page to try again.'};
 addEventListener('hashchange',()=>{if(location.hash!='#connection')tut.pause()});
 $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(SITE);ok=true}catch{const a=document.createElement('textarea');a.value=SITE;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
  $('copied').textContent=ok?'Link copied. Paste it in the Open URLs step.':'Copy this link: '+SITE};
@@ -368,7 +375,7 @@ try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(
 conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
 // Safari can keep an old copy of this page, so check for a newer one
-const V='4';const fresh=()=>{if(!EMB||document.hidden||[...document.querySelectorAll('video')].some(v=>!v.paused))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(!/^\d+$/.test(x)||+x<=+V||new URLSearchParams(location.search).get('v')==x)return;location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{})};fresh();document.addEventListener('visibilitychange',fresh);
+const V='5';const fresh=()=>{if(!EMB||document.hidden||!tut.paused||document.querySelector('.reel iframe'))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(!/^\d+$/.test(x)||+x<=+V||new URLSearchParams(location.search).get('v')==x)return;location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{})};fresh();document.addEventListener('visibilitychange',fresh);
 const load=()=>{$('prog').textContent='Loading heroes…';fetch('heroes.json'+(EMB?'?v='+V:'')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]))},()=>{const b=document.createElement('button');b.textContent='Try again';b.style.cssText='width:auto;margin-left:10px';b.onclick=load;$('prog').replaceChildren('The heroes did not load.',b)}).then(()=>{if(!all.length)return;list();route();drawM()})};load();
 }
 </script></body></html>

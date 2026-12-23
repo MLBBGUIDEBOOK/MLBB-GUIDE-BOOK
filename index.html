@@ -346,7 +346,7 @@ try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(
 warm();if(box)again();
 conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
-fetch('heroes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]));route()})
+fetch('heroes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]));list();route()})
 .catch(()=>{$('prog').textContent='The hero data did not load. Reload the page to try again.'});
 }
 </script></body></html>

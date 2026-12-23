@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>MLBB hero book</title>
+<title>MLBB-GUIDE-BOOK</title>
 <meta name="claude:search" content="A Mobile Legends: Bang Bang hero reference covering all 134 heroes one at a time. Search or filter by role and lane, open a hero to see button-by-button combos, skills, counters, partners and a popular build, then tick the hero off as learned. It has a floating helper box you can drag, with picks, bans, combos, counters, builds, skills, real gameplay videos for every hero, team picks, hero comparison, a quiz and notes, and a tutorial video. A finder suggests heroes for your rank and stars, and an AI chat answers questions about the game. Skill icons light up in order when a combo is played. Navy, bright blue and gold with hero portraits. Also known as a hero guide, counter list or combo sheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="heroes.json?v=5" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="heroes.json?v=6" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#071f20);--ink:light-dark(#0b2627,#e9f5f2);--dim:light-dark(#48605f,#a3bfbb);--line:light-dark(#d3dfdc,#1f4142);--soft:light-dark(#e6f2ef,#0e2e2f);--top:#0b4446;--hot:light-dark(#c8234a,#ff7d98);--btn:light-dark(#0b4446,#16595b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -102,7 +102,7 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 #mini h3{font-size:21px;margin:16px 0 6px}#mini p{margin:8px 0}#mini .combo{padding:12px;margin:10px 0 0}#mini .keys{gap:12px 6px}#mini .key{width:72px}#mini .pic{width:52px}#mini .pic .ic,#mini .pic b{width:52px;height:52px}#mini .sk{margin:12px 0}#mini .full{margin-top:14px}#mini .items{gap:6px 12px}#mini .items .ic{width:34px;height:34px}
 </style></head><body>
 <div id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="r"></i><i class="v"></i></div>
-<header><h1>MLBB hero book</h1><p id="prog">Loading heroes…</p>
+<header><h1>MLBB-GUIDE-BOOK</h1><p id="prog">Loading heroes…</p>
 <nav class="nav" aria-label="Views"><button data-view="heroes">Heroes</button><button data-view="find-hero">Find my hero</button><button data-view="ask-ai">Ask the AI</button><button data-view="connection">Connection</button><button id="mus" aria-pressed="false">Music</button></nav><div class="tools" id="tools"><input id="find" type="search" placeholder="Search heroes" aria-label="Search heroes">
 <select id="role" aria-label="Role"><option value="">All roles</option><option>Tank</option><option>Fighter</option><option>Assassin</option><option>Mage</option><option>Marksman</option><option>Support</option></select>
 <select id="lane" aria-label="Lane"><option value="">All lanes</option><option>Exp</option><option>Jungle</option><option>Mid</option><option>Gold</option><option>Roam</option></select>
@@ -375,7 +375,7 @@ try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(
 conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
 // Safari can keep an old copy of this page, so check for a newer one
-const V='5';const fresh=()=>{if(!EMB||document.hidden||!tut.paused||document.querySelector('.reel iframe'))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(!/^\d+$/.test(x)||+x<=+V||new URLSearchParams(location.search).get('v')==x)return;location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{})};fresh();document.addEventListener('visibilitychange',fresh);
+const V='6';const fresh=()=>{if(!EMB||document.hidden||!tut.paused||document.querySelector('.reel iframe'))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(!/^\d+$/.test(x)||+x<=+V||new URLSearchParams(location.search).get('v')==x)return;location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{})};fresh();document.addEventListener('visibilitychange',fresh);
 const load=()=>{$('prog').textContent='Loading heroes…';fetch('heroes.json'+(EMB?'?v='+V:'')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]))},()=>{const b=document.createElement('button');b.textContent='Try again';b.style.cssText='width:auto;margin-left:10px';b.onclick=load;$('prog').replaceChildren('The heroes did not load.',b)}).then(()=>{if(!all.length)return;list();route();drawM()})};load();
 }
 </script></body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>MLBB hero book</title>
-<meta name="claude:search" content="A Mobile Legends: Bang Bang hero reference covering all 134 heroes one at a time. Search or filter by role and lane, open a hero to see button-by-button combos, skills, counters, partners and a popular build, then tick the hero off as learned. It has a music page and a floating helper box you can drag. A finder suggests heroes for your rank and stars, and an AI chat answers questions about the game. Skill icons light up in order when a combo is played. Navy, bright blue and gold with hero portraits. Also known as a hero guide, counter list or combo sheet.">
+<meta name="claude:search" content="A Mobile Legends: Bang Bang hero reference covering all 134 heroes one at a time. Search or filter by role and lane, open a hero to see button-by-button combos, skills, counters, partners and a popular build, then tick the hero off as learned. It has a floating helper box you can drag, with picks, bans, combos, counters, builds and skills, and a tutorial video. A finder suggests heroes for your rank and stars, and an AI chat answers questions about the game. Skill icons light up in order when a combo is played. Navy, bright blue and gold with hero portraits. Also known as a hero guide, counter list or combo sheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="heroes.json" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -92,9 +92,11 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 @media(prefers-reduced-motion:reduce){#sky i{animation:none!important}}
 #box{left:0;top:0;will-change:transform}#box svg{border-radius:12px}#box.held{cursor:grabbing;box-shadow:0 14px 34px #000c,0 0 26px #ffd36b88}
 .ghost{position:fixed;left:0;top:0;z-index:58;width:64px;height:64px;border-radius:14px;background:#5f9dff;pointer-events:none;opacity:0}
-#boxvid{position:fixed;left:0;bottom:0;width:64px;height:64px;opacity:.02;pointer-events:none;z-index:-1}#boxvid.show{position:static;display:block;width:min(100%,300px);height:auto;aspect-ratio:1;opacity:1;pointer-events:auto;border-radius:12px}
-#vwrap{max-width:900px;margin:auto;padding:0 16px}#vwrap ol{padding-left:22px}
-#outstate{color:var(--ink)}
+#tut{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:12px;border:2px solid #d9a441;background:#0b1740;margin:14px 0}
+#mini{width:min(370px,calc(100vw - 16px));max-height:min(540px,calc(100dvh - 88px));padding:0 12px 12px}
+#mini .bar{position:sticky;top:0;z-index:2;background:#14224f;margin:0 -12px;padding:8px 12px;border-bottom:1px solid #33508f}#mini .bar div{display:flex;justify-content:space-between;align-items:center}#mini .bar button{width:auto}
+#mini #mx{width:44px;padding:0;border:0;background:none;font-size:24px}#mini .bar .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#mini .tabs button{width:100%;padding:0 4px;font-size:15px}#mini .tabs [aria-pressed=true]{background:linear-gradient(#ffe29a,#d99b34);color:#2a1a02;font-weight:600}
+#mini h3{font-size:21px;margin:16px 0 6px}#mini p{margin:8px 0}#mini .combo{padding:12px;margin:10px 0 0}#mini .keys{gap:12px 6px}#mini .key{width:72px}#mini .pic{width:52px}#mini .pic .ic,#mini .pic b{width:52px;height:52px}#mini .sk{margin:12px 0}#mini .full{margin-top:14px}#mini .items{gap:6px 12px}#mini .items .ic{width:34px;height:34px}
 </style></head><body>
 <div id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="r"></i><i class="v"></i></div>
 <header><h1>MLBB hero book</h1><p id="prog">Loading heroes…</p>
@@ -112,10 +114,12 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 <button class="go wide" id="fgo">Find my heroes</button><div id="fout" aria-live="polite"></div></section>
 <section class="view" id="ask-ai" hidden><h2>Ask the AI</h2><p>Ask about heroes, counters, combos, builds and strategy. It only answers Mobile Legends questions, and it can be wrong, so check anything important in game.</p>
 <div id="log" aria-live="polite"></div><div class="ideas" id="ideas"></div><form class="ask" id="askform"><input id="q" maxlength="600" autocomplete="off" aria-label="Your question" placeholder="Who counters Fanny?"><button class="go wide" id="send">Ask</button></form><p class="note" id="ainote"></p></section>
-<section class="view" id="connection" hidden><h2>Connection</h2><p>Connect turns on a floating box. Drag it and it glides. Press and hold it to open the pick helper: add the enemy heroes and your lane, and it ranks the best heroes to pick. Tap it twice to remove it.</p>
-<button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p><p id="outstate" aria-live="polite"></p><p class="note" id="outinfo"></p><p class="note">When you connect, the box also opens in a small floating window, so it is already there when you leave the website. Outside the website, tap that window once and then tap its X to remove it. Your music pauses while the box floats, because an iPhone plays only one of them at a time. It shows the icon only, and does not link to your MLBB account or change the game.</p></section>
-<dialog id="sure" aria-labelledby="sureh"><h2 id="sureh">Are you sure?</h2><p>The box will stay on this page and float on your screen when you leave it. Tap it twice here to remove it.</p><div><button class="go" id="yes">Yes, connect</button><button id="no">No</button></div></dialog>
-<div id="vwrap"><video id="boxvid" playsinline loop preload="none" poster="box.jpg"><source src="box.mp4" type="video/mp4"><source src="box.webm" type="video/webm"></video><div id="vhelp" hidden><h3>If the box does not float</h3><ol><li>Press play on the picture above and open it full screen.</li><li>Swipe up to go to your Home Screen. The box should shrink into a floating window.</li><li>If it does not, open iPhone Settings, General, Picture in Picture, and turn on Start PiP Automatically.</li></ol></div></div>
+<section class="view" id="connection" hidden><h2>Connection</h2><p>Connect turns on a floating box on this website. Drag it and it glides. <strong>Press and hold</strong> it to open the helper: best picks, bans, combos, counters, builds, skills and questions. Tap it twice to remove it.</p>
+<button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p>
+<h3>Tutorial: open it while playing MLBB</h3><p>Your iPhone has its own floating button that works over games. This video shows how to make it open this page during hero pick.</p>
+<video id="tut" controls playsinline preload="metadata" poster="tutorial.jpg" src="tutorial.mp4" aria-label="Tutorial video, 1 minute 28 seconds, no speech"></video>
+<button class="go wide" id="copy">Copy the link for the shortcut</button><p class="note" id="copied" aria-live="polite">You paste this link in part 1 of the video.</p><p class="note">The box does not link to your MLBB account or change the game.</p></section>
+<dialog id="sure" aria-labelledby="sureh"><h2 id="sureh">Are you sure?</h2><p>The box will stay on this website until you tap it twice.</p><div><button class="go" id="yes">Yes, connect</button><button id="no">No</button></div></dialog>
 <div id="player"><p>Music: <a href="https://www.youtube.com/watch?v=3QR1crBsHgc" target="_blank" rel="noopener">Together by S.T.U.N.</a>, by Mobile Legends: Bang Bang on YouTube</p><div id="yt"></div></div>
 <footer><p>Win, pick and ban rates cover all ranks, measured 22 December 2026 on patch 2.2.38. Rates for rarely picked heroes swing more. Matchup points show how far win rate moves against, or alongside, that hero.</p>
 <p>Difficulty is the game's rating out of 10. "Alt" means a transformed or second version of a skill. Learned ticks are saved in this browser only.</p>
@@ -170,7 +174,7 @@ addEventListener('hashchange',route);
 // AI (only inside claude.ai) and hero finder
 const RANKS=[['Warrior',3,3],['Elite',3,4],['Master',4,4],['Grandmaster',5,5],['Epic',5,5],['Legend',5,5],['Mythic',0,0,0,24],['Mythical Honor',0,0,25,49],['Mythical Glory',0,0,50,99],['Mythical Immortal',0,0,100,2000]],ROM=['I','II','III','IV','V'];
 let F={rank:4,div:5,stars:0,m:0,role:'',hard:'6',style:''};try{F={...F,...JSON.parse(localStorage.getItem('mlbb-finder')||'{}')}}catch{}
-if(!RANKS[F.rank])F.rank=4;
+if(!RANKS[F.rank])F.rank=4;F.rank=+F.rank;if(!['3','6','10'].includes(String(F.hard)))F.hard='6';if(!['','Tank','Fighter','Assassin','Mage','Marksman','Support'].includes(F.role))F.role='';F.style=String(F.style||'').slice(0,200);
 const tier=()=>F.rank<5?'epic':F.rank==5?'legend':F.rank==6?'mythic':F.rank==7?'honor':'glory';
 const drawF=()=>{const r=RANKS[F.rank]||RANKS[4],my=!r[1];$('rank').innerHTML=RANKS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('rank').value=F.rank;
  $('divwrap').hidden=$('starwrap').hidden=my;$('numwrap').hidden=!my;
@@ -251,19 +255,19 @@ drawF();drawC();
 const SONG='3QR1crBsHgc',EMB=self===top&&location.protocol.startsWith('http');
 let want=true,yt=null,ready=false,st=-1,since=0,broken=false;try{want=localStorage.getItem('mlbb-music')!='off'}catch{}
 const loud=()=>ready&&st==1&&!yt.isMuted();
-let boxOwns=false;const musUI=()=>{const on=want&&loud();$('mus').disabled=boxOwns;$('mus').textContent=boxOwns?'Music paused for the box':!EMB?'Play music on YouTube':broken?'Music unavailable':on?'Music on':want?'Tap to start music':'Music off';$('mus').setAttribute('aria-pressed',on)};
-const own=v=>{if(boxOwns==v)return;boxOwns=v;if(v){if(ready)yt.pauseVideo()}else kick();musUI()};
-const kick=()=>{if(!ready||broken||!want||boxOwns||loud())return;yt.unMute();yt.setVolume(60);yt.playVideo();setTimeout(musUI,400)};
+let quietNow=false;const musUI=()=>{const on=want&&loud();$('mus').disabled=quietNow;$('mus').textContent=quietNow?'Music paused for the video':!EMB?'Play music on YouTube':broken?'Music unavailable':on?'Music on':want?'Tap to start music':'Music off';$('mus').setAttribute('aria-pressed',on)};
+const own=v=>{if(quietNow==v)return;quietNow=v;if(v){if(ready)yt.pauseVideo()}else kick();musUI()};
+const kick=()=>{if(!ready||broken||!want||quietNow||loud())return;yt.unMute();yt.setVolume(60);yt.playVideo();setTimeout(musUI,400)};
 const setWant=v=>{want=v;try{localStorage.setItem('mlbb-music',v?'on':'off')}catch{}};
 $('mus').onclick=()=>{if(!EMB||broken){window.open('https://www.youtube.com/watch?v='+SONG,'_blank','noopener');return}
  if(want&&loud()){setWant(false);yt.pauseVideo()}else{setWant(true);kick();setTimeout(()=>{if(want&&!loud())$('player').scrollIntoView({block:'center'})},2500)}musUI()};
 // Browsers block sound until the first tap, so any tap starts it
-document.addEventListener('click',e=>{if(!e.target.closest('#mus,#connect,#sure'))kick()},true);
+document.addEventListener('click',e=>{if(!e.target.closest('#mus,#tut'))kick()},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 if(EMB){window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONG,playerVars:{playsinline:1,loop:1,playlist:SONG,rel:0},events:{
- onReady:()=>{ready=true;yt.getIframe().title='Together by S.T.U.N.';if(want){kick();setTimeout(()=>{if(want&&!boxOwns&&st!=1&&st!=3){yt.mute();yt.playVideo()}},2000)}musUI()},
- onStateChange:e=>{const was=st;st=e.data;if(st==0){yt.seekTo(0);yt.playVideo()}if(st==1){since=Date.now();if(boxOwns){yt.pauseVideo();return}if(!want)setWant(true)}
-  if(st==2&&was==1&&!boxOwns&&!document.hidden&&!yt.isMuted()&&Date.now()-since>3000)want=false;musUI()},
+ onReady:()=>{ready=true;yt.getIframe().title='Together by S.T.U.N.';if(want){kick();setTimeout(()=>{if(want&&!quietNow&&st!=1&&st!=3){yt.mute();yt.playVideo()}},2000)}musUI()},
+ onStateChange:e=>{const was=st;st=e.data;if(st==0){yt.seekTo(0);yt.playVideo()}if(st==1){since=Date.now();if(quietNow){yt.pauseVideo();return}if(!want)setWant(true)}
+  if(st==2&&was==1&&!quietNow&&!document.hidden&&!yt.isMuted()&&Date.now()-since>3000)want=false;musUI()},
  onError:()=>{broken=true;musUI()}}})};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{broken=true;musUI()};document.head.append(s)}
 musUI();
@@ -275,25 +279,42 @@ const calmM=matchMedia('(prefers-reduced-motion:reduce)');let tgt=null,raf=0,las
 const fit=p=>({x:Math.max(4,Math.min(document.documentElement.clientWidth-68,p.x)),y:Math.max(4,Math.min(innerHeight-68,p.y))});
 const paint=(vx=0,vy=0)=>{const sp=Math.min(1,Math.hypot(vx,vy)/1600);box.style.transform=`translate(${pos.x}px,${pos.y}px) rotate(${Math.max(-16,Math.min(16,vx/70))}deg) scale(${(held?1.12:1)+sp*.06})`;
  trail.unshift([pos.x,pos.y]);trail.length=Math.min(trail.length,16);ghosts.forEach((g,i)=>{const q=trail[Math.min(trail.length-1,(i+1)*4)];g.style.transform=`translate(${q[0]}px,${q[1]}px) scale(${.9-i*.12})`;g.style.opacity=sp*(.34-i*.09)});
- if(mini){const W=document.documentElement.clientWidth,H=innerHeight,w=mini.offsetWidth,h=mini.offsetHeight;mini.style.left=Math.max(8,Math.min(W-w-8,pos.x+32-w/2))+'px';mini.style.top=(pos.y+72+h<H?pos.y+72:Math.max(8,pos.y-h-8))+'px'}};
+ if(mini){const W=document.documentElement.clientWidth,H=innerHeight,w=mini.offsetWidth,h=mini.offsetHeight;const dn=pos.y+72+h<H,up=pos.y-h-8>=8;mini.style.left=(dn||up?Math.max(8,Math.min(W-w-8,pos.x+32-w/2)):pos.x>W/2?Math.max(8,pos.x-w-8):Math.min(W-w-8,pos.x+72))+'px';mini.style.top=(dn?pos.y+72:up?pos.y-h-8:Math.max(8,Math.min(H-h-8,pos.y+32-h/2)))+'px'}};
 const tick=n=>{raf=0;if(!box)return;const dt=Math.min(.04,(n-last)/1000||.016);last=n;const k=1-Math.exp(-dt*(held?13:5)),dx=(tgt.x-pos.x)*k,dy=(tgt.y-pos.y)*k;pos={x:pos.x+dx,y:pos.y+dy};
  if(!held&&Math.hypot(tgt.x-pos.x,tgt.y-pos.y)<.4){pos={...tgt};trail=[];paint();return}paint(dx/dt,dy/dt);raf=requestAnimationFrame(tick)};
 const place=()=>{if(!box)return;tgt=fit(tgt);if(calmM.matches){pos={...tgt};paint();return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
-const shut=()=>{mini?.remove();mini=null;box?.setAttribute('aria-expanded','false')};
-const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState();floatIn();vid.pause();own(false);showVid();say('')};
+const shut=()=>{if(mini)stop();mini?.remove();mini=null;box?.setAttribute('aria-expanded','false')};
+const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState()};
 let foes=[],dlane='';
 const edge=(x,e)=>{const f=(a,b)=>[...a.beats,...a.loses].find(y=>y[0]==b.id)?.[1],v=f(x,e),w=f(e,x);return v??(w==null?0:-w)};
 const draft=()=>{const E=foes.map(g=>by[g]).filter(Boolean),t=tier();return all.filter(h=>!foes.includes(h.id)&&(!dlane||h.lanes.includes(dlane))).map(h=>{const m=E.map(e=>[e,edge(h,e)]);return{h,m,v:score(h,t)+m.reduce((s,x)=>s+x[1],0)*1.5}}).sort((a,b)=>b.v-a.v).slice(0,5)};
-const drawD=()=>{if(!mini)return;const q=s=>mini.querySelector(s);if(!all.length){q('#dout').innerHTML='<li>Heroes are still loading. Close this and try again.</li>';return}
- q('#dfoe').innerHTML=`<option value="">${foes.length<5?'Add enemy hero ('+foes.length+' of 5)':'All 5 enemies added'}</option>`+(foes.length<5?[...all].sort((a,b)=>a.name.localeCompare(b.name)).filter(h=>!foes.includes(h.id)).map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join(''):'');q('#dfoe').disabled=foes.length>4;q('#dlane').value=dlane;
- q('.foes').innerHTML=foes.map(g=>`<button type="button" data-rm="${esc(g)}" aria-label="Remove ${esc(by[g].name)}">${esc(by[g].name)} ×</button>`).join('');
- q('#dout').innerHTML=draft().map(({h,m})=>{const g=m.filter(x=>x[1]>0).map(x=>x[0].name),b=m.filter(x=>x[1]<0).map(x=>x[0].name);return`<li><button type="button" data-go="${esc(h.id)}">${ic('h',h.ic,'face')}<span><strong>${esc(h.name)}</strong><small>${g.length?'Good against '+esc(g.join(', '))+'. ':''}${b.length?'Weak to '+esc(b.join(', '))+'. ':''}Wins ${h.rk[tier()][0].toFixed(1)}%</small></span></button></li>`}).join('');place()};
+const TABS=['Pick','Ban','Combos','Counters','Build','Skills','Ask'],TN={epic:'Epic',legend:'Legend',mythic:'Mythic',honor:'Mythical Honor',glory:'Mythical Glory'};let mtab='Pick',mhero='',mq='',ma='';
+const opts=(first,skip=[])=>`<option value="">${first}</option>`+[...all].sort((a,b)=>a.name.localeCompare(b.name)).filter(h=>!skip.includes(h.id)).map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
+const row=(h,txt)=>`<li><button type="button" data-go="${esc(h.id)}">${ic('h',h.ic,'face')}<span><strong>${esc(h.name)}</strong><small>${txt}</small></span></button></li>`;
+const VIEW={
+Pick:()=>`<select id="dfoe" aria-label="Add enemy hero" ${foes.length>4?'disabled':''}>${opts(foes.length<5?`Add enemy hero (${foes.length} of 5)`:'All 5 enemies added',foes)}</select><div class="foes">${foes.map(g=>`<button type="button" data-rm="${esc(g)}" aria-label="Remove ${esc(by[g].name)}">${esc(by[g].name)} ×</button>`).join('')}${foes.length?'<button type="button" data-clear>Clear all</button>':''}</div><select id="dlane" aria-label="Your lane"><option value="">Any lane</option>${['Exp','Jungle','Mid','Gold','Roam'].map(x=>`<option ${x==dlane?'selected':''}>${x}</option>`).join('')}</select><ol id="dout">${draft().map(({h,m})=>{const g=m.filter(x=>x[1]>0).map(x=>x[0].name),b=m.filter(x=>x[1]<0).map(x=>x[0].name);return row(h,`${g.length?'Good against '+esc(g.join(', '))+'. ':''}${b.length?'Weak to '+esc(b.join(', '))+'. ':''}Wins ${h.rk[tier()][0].toFixed(1)}%`)}).join('')}</ol><p class="note">Best picks for ${TN[tier()]}. Change your rank in Find my hero. Tap a hero for combos.</p>`,
+Ban:()=>`<p>Most banned heroes in ${TN[tier()]}. Tap one to see who counters it.</p><ol>${[...all].sort((a,b)=>b.rk[tier()][2]-a.rk[tier()][2]).slice(0,10).map(h=>row(h,`Banned in ${h.rk[tier()][2].toFixed(0)}% of games. Wins ${h.rk[tier()][0].toFixed(1)}%`)).join('')}</ol>`,
+Combos:h=>h.combos.map(c=>`<section class="combo"><header><strong>${esc(c.t)}</strong><button type="button" data-play>Play combo</button></header>${c.adv?'<p class="note">Not tested in game. Try it in practice mode.</p>':''}<ol class="keys">${c.s.map(key).join('')}</ol><p>${esc(c.d)}</p></section>`).join(''),
+Counters:h=>side('Good against',h.notes.strong,h.beats)+side('Struggles against',h.notes.weak,h.loses)+side('Best partners',h.notes.assist,h.mates),
+Build:h=>h.builds.map(b=>`<h3>${esc(b.lane)} lane</h3><div class="items">${b.items.map((n,i)=>`<span>${ic('i',b.ii[i])}${esc(n)}</span>`).join('')}${b.spell?`<span>${ic('i',b.si)}${esc(b.spell)}</span>`:''}</div><p>${esc(b.emblem)} emblem (${esc((b.talents||[]).join(', '))}). Wins ${b.winRate.toFixed(1)}% of games.</p>`).join('')+'<p class="note">Core items only. Add boots and defence to suit.</p>',
+Skills:h=>h.skills.map((k,i)=>`<div class="sk">${ic('s',k[3])||'<span class="ic"></span>'}<div><strong>${i?'':'Passive: '}${esc(k[0])}</strong><br>${esc(k[1])}${k[2]?` <span class="dim">${esc(k[2])}s cooldown</span>`:''}</div></div>`).join(''),
+Ask:()=>`<form id="miniform"><input id="miniq" maxlength="200" autocomplete="off" aria-label="Ask the helper" placeholder="Who counters Fanny?" value="${esc(mq)}"><button class="go">Go</button></form><div class="ideas">${['Fanny vs Saber','Easy marksman','When to buy anti-heal','How to climb'].map(x=>`<button type="button" data-mini>${x}</button>`).join('')}</div><p id="miniout" aria-live="polite">${esc(ma)}</p><p class="note">Answers come from the built-in guide.</p>`};
+// on narrow screens, move the box down if the panel would cover it
+const room=()=>{if(!mini||!tgt)return;const H=innerHeight,h=mini.offsetHeight;if(document.documentElement.clientWidth<700&&tgt.y+72+h>=H&&tgt.y-h-8<8){tgt.y=H-68;store(tgt)}};
+const drawM=()=>{if(!mini)return;stop();const B=mini.querySelector('.body');for(const b of mini.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab==mtab);
+ if(!all.length){B.innerHTML='<p>Heroes are still loading…</p>';place();return}
+ const need=VIEW[mtab].length;if(!by[mhero])mhero=by[cur]?cur:[...all].sort((a,b)=>a.name.localeCompare(b.name))[0].id;const h=by[mhero];
+ B.innerHTML=(need?`<select id="mh" aria-label="Hero">${opts('Choose a hero')}</select>`:'')+VIEW[mtab](h)+(need?`<button type="button" class="go wide full" data-full>Open ${esc(h.name)}'s page</button>`:'');if(need)B.querySelector('#mh').value=mhero;mini.scrollTop=0;room();place()};
 const mopen=()=>{mini=document.createElement('div');mini.id='mini';mini.setAttribute('role','dialog');mini.setAttribute('aria-label','Hero helper');
- mini.innerHTML='<strong>Best hero to pick</strong><select id="dfoe" aria-label="Add enemy hero"></select><div class="foes"></div><select id="dlane" aria-label="Your lane"><option value="">Any lane</option><option>Exp</option><option>Jungle</option><option>Mid</option><option>Gold</option><option>Roam</option></select><ol id="dout" aria-live="polite"></ol><strong>Ask about a hero</strong><form><input id="miniq" maxlength="200" autocomplete="off" aria-label="Ask the helper" placeholder="Who counters Fanny?"><button class="go">Go</button></form><div class="ideas"></div><p id="miniout" aria-live="polite"></p>';
- const h=by[cur];if(h)mini.querySelector('.ideas').innerHTML=['combo','counter','build'].map(k=>`<button type="button" data-mini="${esc(h.name)} ${k}">${esc(h.name)} ${k}</button>`).join('');
- const run=q=>{if(q.trim()){mini.querySelector('#miniout').textContent=guide(q);place()}};mini.querySelector('form').onsubmit=e=>{e.preventDefault();run(mini.querySelector('#miniq').value)};mini.querySelector('.ideas').onclick=e=>{const b=e.target.closest('[data-mini]');if(b)run(b.dataset.mini)};
- document.body.append(mini);box.setAttribute('aria-expanded','true');
- mini.querySelector('#dfoe').onchange=e=>{if(e.target.value&&foes.length<5){foes.push(e.target.value);drawD()}};mini.querySelector('#dlane').onchange=e=>{dlane=e.target.value;drawD()};mini.querySelector('.foes').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){foes=foes.filter(g=>g!=b.dataset.rm);drawD()}};drawD();place()};
+ mini.innerHTML=`<div class="bar"><div><strong>Hero helper</strong><button type="button" id="mx" aria-label="Close helper">×</button></div><div class="tabs">${TABS.map(x=>`<button type="button" data-tab="${x}">${x}</button>`).join('')}</div></div><div class="body"></div>`;
+ const run=q=>{if(!q.trim())return;mq=q;ma=guide(q);drawM()};
+ mini.onsubmit=e=>{e.preventDefault();run(mini.querySelector('#miniq').value)};
+ mini.onchange=e=>{const i=e.target.id,v=e.target.value;if(i=='dfoe'){if(v&&foes.length<5)foes.push(v)}else if(i=='dlane')dlane=v;else if(i=='mh'){if(v)mhero=v}else return;drawM()};
+ mini.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('play' in d)return;e.stopPropagation();
+  if(b.id=='mx'){shut();box.focus()}else if(d.tab){mtab=d.tab;drawM();mini.querySelector(`[data-tab=${mtab}]`).focus({preventScroll:true})}else if(d.go){mhero=d.go;mtab=mtab=='Ban'||mtab=='Counters'?'Counters':'Combos';drawM()}
+  else if(d.rm){foes=foes.filter(g=>g!=d.rm);drawM()}else if('clear' in d){foes=[];drawM()}else if('mini' in d)run(b.textContent);else if('full' in d){shut();go(mhero)}};
+ mini.onkeydown=e=>{if(e.key=='Escape'){shut();box.focus()}};
+ document.body.append(mini);box.setAttribute('aria-expanded','true');drawM()};
 const mkbox=p=>{if(box)return;tgt=fit(p||{x:document.documentElement.clientWidth-84,y:Math.round(innerHeight*.6)});pos=p?{...tgt}:{x:tgt.x*.3,y:-80};trail=[];ghosts=[0,1,2].map(()=>{const g=document.createElement('div');g.className='ghost';document.body.append(g);return g});box=document.createElement('button');box.id='box';box.setAttribute('aria-label','Floating box. Arrow keys move it, hold Enter to open the hero helper, press Enter twice to remove it.');box.setAttribute('aria-expanded','false');
  box.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 52 15v16c0 13-8 21-20 27C20 52 12 44 12 31V15z" fill="#0d1a42" stroke="#ffd36b" stroke-width="3"/><path d="M20 42V22l12 12 12-12v20l-6 5V35l-6 6-6-6v12z" fill="#ffd36b"/><path d="M32 13l5 6-5 6-5-6z" fill="#5fd0ff"/></svg>';
  let d=null,wait=0,hold=0,used=false;const tap=()=>{if(wait){clearTimeout(wait);wait=0;unbox()}else wait=setTimeout(()=>{wait=0;if(mini)shut()},300)};
@@ -302,51 +323,23 @@ const mkbox=p=>{if(box)return;tgt=fit(p||{x:document.documentElement.clientWidth
  box.oncontextmenu=e=>e.preventDefault();
  box.onpointerdown=e=>{if(!e.isPrimary||e.button>0)return;d={x:e.clientX,y:e.clientY,ox:e.clientX-pos.x,oy:e.clientY-pos.y,m:false,h:[[e.timeStamp,e.clientX,e.clientY]]};used=false;held=true;box.classList.add('held');box.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(wake,550)};
  box.onpointermove=e=>{if(!d)return;if(!d.m&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.m=true;clearTimeout(hold);d.h.push([e.timeStamp,e.clientX,e.clientY]);d.h=d.h.filter(q=>e.timeStamp-q[0]<90);tgt={x:e.clientX-d.ox,y:e.clientY-d.oy};place()};
- box.onpointerup=e=>{if(!d)return;const q=d;d=null;drop();if(q.m){const f=q.h[0],s=e.timeStamp-f[0];if(s>8&&q.h.length>1){tgt={x:tgt.x+(e.clientX-f[1])/s*170,y:tgt.y+(e.clientY-f[2])/s*170}}place();store(tgt)}else if(!used)tap();place()};
+ box.onpointerup=e=>{if(!d)return;const q=d;d=null;drop();if(q.m){const f=q.h[0],s=e.timeStamp-f[0];if(s>8&&q.h.length>1){tgt={x:tgt.x+(e.clientX-f[1])/s*170,y:tgt.y+(e.clientY-f[2])/s*170}}room();place();store(tgt)}else if(!used)tap();place()};
  box.onpointercancel=()=>{d=null;drop();place()};
  box.onkeydown=e=>{const k={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]}[e.key];if(k){e.preventDefault();tgt={x:tgt.x+k[0],y:tgt.y+k[1]};place();store(tgt)}else if(e.key=='Enter'||e.key==' '){e.preventDefault();if(!e.repeat){used=false;clearTimeout(hold);hold=setTimeout(wake,550)}}};
  box.onkeyup=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();clearTimeout(hold);hold=0;if(!used)tap()}};
  document.body.append(box);paint();place();store(tgt);conState()};
-// Picture-in-Picture: the only way a web page can float over other apps
-const vid=$('boxvid'),SITE='https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/#connection';
-const out=()=>document.pictureInPictureElement==vid||vid.webkitPresentationMode=='picture-in-picture';
-const say=(m,link)=>{$('outstate').textContent=m;if(link){const a=document.createElement('a');a.href=SITE;a.target='_blank';a.rel='noopener';a.textContent='Open the website version';$('outstate').append(' ',a)}};
-let wantOut=true,trying=0,prep=false;
-const showVid=()=>{const on=(!!box||prep)&&location.hash=='#connection';vid.classList.toggle('show',on);vid.controls=on;$('vhelp').hidden=!(on&&box)};
-const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1,SAF=!IOS||/Version\/[\d.]+.*Safari/.test(UA)&&!/CriOS|FxiOS|EdgiOS|OPT\//.test(UA),HOME=!!navigator.standalone,WK=typeof vid.webkitSetPresentationMode=='function';
-const can=()=>{try{return WK?vid.webkitSupportsPresentationMode('picture-in-picture'):!!document.pictureInPictureEnabled}catch{return false}};
-const info=x=>{$('outinfo').textContent=`Details: ${IOS?'iOS '+(UA.match(/(?:OS |Version\/)([\d_.]+)/)?.[1]||'?').replace(/_/g,'.'):'not iPhone'}, ${HOME?'Home Screen app':SAF?'normal browser':'not Safari'}, video ${vid.readyState}${vid.paused?' paused':' playing'}, can float: ${can()?'yes':'no'}, floating: ${out()?'yes':'no'}${x?', '+x:''}`};
-const FAIL=x=>{wantOut=false;own(false);self!==top?say('The box can only float outside in the website version. Open it in Safari.',true):HOME?say('It cannot float from the Home Screen icon. Open this website in Safari instead.'):!SAF?say('This app does not let the box float. Copy the link and open it in Safari.'):say('This browser did not let the box float. Use the steps under the picture below.');info(x)};
-const again=x=>{say('Tap anywhere on the page once more to float the box outside.');info(x)};
-const wake2=()=>{vid.muted=false;if(vid.preload!='auto'){vid.preload='auto';if(!vid.readyState)vid.load()}vid.play()?.catch(()=>{})};
-// Safari only accepts this inside the tap itself, with the video already loaded
-const floatOut=()=>{if(!box||out()||Date.now()-trying<900)return;trying=Date.now();if(!WK&&!document.pictureInPictureEnabled)return FAIL('no support');
- own(true);wake2();if(vid.readyState<1)return again('not loaded');
- if(!can())return FAIL('refused');
- try{if(WK){vid.webkitSetPresentationMode('picture-in-picture');setTimeout(()=>{if(box&&!out())again('no window')},1500)}
- else vid.requestPictureInPicture().then(()=>{if(!box)floatIn()},e=>e.name=='NotAllowedError'&&self===top?again(e.name):FAIL(e.name))}catch(e){again(e.name)}};
-const floatIn=()=>{try{if(document.pictureInPictureElement==vid)document.exitPictureInPicture().catch(()=>{});else if(out())vid.webkitSetPresentationMode('inline')}catch{}};
-let wasOut=false;const moved=()=>{const o=out();if(o==wasOut)return;wasOut=o;if(o){own(true);say('The box is floating. Leave the website and it stays on your screen.');info();return}
- vid.pause();own(false);if(!box)return;wantOut=false;say('The floating window is closed. Reload the page to float it again.');
- // closed while away from the page: remove the box here too
- if(document.hidden)setTimeout(()=>{if(document.hidden)unbox()},1000)};
-vid.addEventListener('pause',()=>{if(out()&&!document.hidden)vid.play().catch(()=>{})});
-for(const n of['enterpictureinpicture','leavepictureinpicture','webkitpresentationmodechanged'])vid.addEventListener(n,moved);
-vid.lastElementChild.addEventListener('error',()=>{if(box)say('The floating box file did not load. Reload the page and try again.')});
-// After a reload a browser needs one tap before anything may float
-document.addEventListener('click',e=>{if(box&&wantOut&&!e.target.closest('#yes,#boxvid'))floatOut()});
-const warm=()=>{showVid();if((box||location.hash=='#connection')&&vid.preload=='none'){vid.preload='auto';vid.load()}};addEventListener('hashchange',warm);
+// Tutorial: the song stops while it plays
+const tut=$('tut'),SITE='https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/#connection';
+tut.onplay=()=>own(true);tut.onpause=tut.onended=()=>own(false);tut.onerror=()=>{own(false);$('copied').textContent='The video did not load. Reload the page to try again.'};
+addEventListener('hashchange',()=>{if(location.hash!='#connection')tut.pause()});
+$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(SITE);ok=true}catch{const a=document.createElement('textarea');a.value=SITE;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
+ $('copied').textContent=ok?'Link copied. Paste it in the Open URLs step.':'Copy this link: '+SITE};
 for(let i=0;i<16;i++){const e=document.createElement('i');e.className='e';e.style.cssText=`left:${(i*61.8)%100}%;animation-duration:${11+i*7%13}s;animation-delay:-${i*3.7%20}s;scale:${.5+i*3%7/8}`;$('sky').append(e)}
-const yesUI=()=>{const ok=vid.readyState>1;$('yes').disabled=!ok;$('yes').textContent=ok?'Yes, connect':'Getting the box ready…'};
-$('connect').onclick=()=>{prep=true;own(true);showVid();wake2();yesUI();setTimeout(()=>{$('yes').disabled=false;$('yes').textContent='Yes, connect'},8000);$('sure').showModal()};
-for(const n of['loadeddata','canplay'])vid.addEventListener(n,yesUI);
-$('sure').onclose=()=>{prep=false;if(!box){vid.pause();own(false)}showVid()};$('no').onclick=()=>$('sure').close();
-$('yes').onclick=()=>{wantOut=true;trying=0;mkbox();floatOut();$('sure').close()};addEventListener('resize',place);
+$('connect').onclick=()=>{const s=$('sure');s.showModal?s.showModal():s.setAttribute('open','')};
+const closeSure=()=>{const s=$('sure');s.close?s.close():s.removeAttribute('open')};$('no').onclick=closeSure;$('yes').onclick=()=>{closeSure();mkbox()};addEventListener('resize',place);
 try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(s.x)&&isFinite(s.y))mkbox({x:+s.x,y:+s.y})}catch{}
-warm();if(box)again();
 conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
-fetch('heroes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]));list();route()})
-.catch(()=>{$('prog').textContent='The hero data did not load. Reload the page to try again.'});
+const load=()=>{$('prog').textContent='Loading heroes…';fetch('heroes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]))},()=>{const b=document.createElement('button');b.textContent='Try again';b.style.cssText='width:auto;margin-left:10px';b.onclick=load;$('prog').replaceChildren('The heroes did not load.',b)}).then(()=>{if(!all.length)return;list();route();drawM()})};load();
 }
 </script></body></html>

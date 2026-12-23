@@ -92,7 +92,8 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 @media(prefers-reduced-motion:reduce){#sky i{animation:none!important}}
 #box{left:0;top:0;will-change:transform}#box svg{border-radius:12px}#box.held{cursor:grabbing;box-shadow:0 14px 34px #000c,0 0 26px #ffd36b88}
 .ghost{position:fixed;left:0;top:0;z-index:58;width:64px;height:64px;border-radius:14px;background:#5f9dff;pointer-events:none;opacity:0}
-#boxvid{position:fixed;left:0;bottom:0;width:8px;height:8px;opacity:.02;pointer-events:none;z-index:1}
+#boxvid{position:fixed;left:0;bottom:0;width:64px;height:64px;opacity:.02;pointer-events:none;z-index:-1}#boxvid.show{position:static;display:block;width:min(100%,300px);height:auto;aspect-ratio:1;opacity:1;pointer-events:auto;border-radius:12px}
+#vwrap{max-width:900px;margin:auto;padding:0 16px}#vwrap ol{padding-left:22px}
 #outstate{color:var(--ink)}
 </style></head><body>
 <div id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="r"></i><i class="v"></i></div>
@@ -112,9 +113,9 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 <section class="view" id="ask-ai" hidden><h2>Ask the AI</h2><p>Ask about heroes, counters, combos, builds and strategy. It only answers Mobile Legends questions, and it can be wrong, so check anything important in game.</p>
 <div id="log" aria-live="polite"></div><div class="ideas" id="ideas"></div><form class="ask" id="askform"><input id="q" maxlength="600" autocomplete="off" aria-label="Your question" placeholder="Who counters Fanny?"><button class="go wide" id="send">Ask</button></form><p class="note" id="ainote"></p></section>
 <section class="view" id="connection" hidden><h2>Connection</h2><p>Connect turns on a floating box. Drag it and it glides. Press and hold it to open the pick helper: add the enemy heroes and your lane, and it ranks the best heroes to pick. Tap it twice to remove it.</p>
-<button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p><p id="outstate" aria-live="polite"></p><p class="note">When you connect, the box also opens in a small floating window, so it is already there when you leave the website. Outside the website, tap that window once and then tap its X to remove it. It shows the icon only, and does not link to your MLBB account or change the game.</p></section>
+<button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p><p id="outstate" aria-live="polite"></p><p class="note" id="outinfo"></p><p class="note">When you connect, the box also opens in a small floating window, so it is already there when you leave the website. Outside the website, tap that window once and then tap its X to remove it. Your music pauses while the box floats, because an iPhone plays only one of them at a time. It shows the icon only, and does not link to your MLBB account or change the game.</p></section>
 <dialog id="sure" aria-labelledby="sureh"><h2 id="sureh">Are you sure?</h2><p>The box will stay on this page and float on your screen when you leave it. Tap it twice here to remove it.</p><div><button class="go" id="yes">Yes, connect</button><button id="no">No</button></div></dialog>
-<video id="boxvid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="box.mp4" type="video/mp4"><source src="box.webm" type="video/webm"></video>
+<div id="vwrap"><video id="boxvid" playsinline loop preload="none" poster="box.jpg"><source src="box.mp4" type="video/mp4"><source src="box.webm" type="video/webm"></video><div id="vhelp" hidden><h3>If the box does not float</h3><ol><li>Press play on the picture above and open it full screen.</li><li>Swipe up to go to your Home Screen. The box should shrink into a floating window.</li><li>If it does not, open iPhone Settings, General, Picture in Picture, and turn on Start PiP Automatically.</li></ol></div></div>
 <div id="player"><p>Music: <a href="https://www.youtube.com/watch?v=3QR1crBsHgc" target="_blank" rel="noopener">Together by S.T.U.N.</a>, by Mobile Legends: Bang Bang on YouTube</p><div id="yt"></div></div>
 <footer><p>Win, pick and ban rates cover all ranks, measured 22 December 2026 on patch 2.2.38. Rates for rarely picked heroes swing more. Matchup points show how far win rate moves against, or alongside, that hero.</p>
 <p>Difficulty is the game's rating out of 10. "Alt" means a transformed or second version of a skill. Learned ticks are saved in this browser only.</p>
@@ -250,18 +251,19 @@ drawF();drawC();
 const SONG='3QR1crBsHgc',EMB=self===top&&location.protocol.startsWith('http');
 let want=true,yt=null,ready=false,st=-1,since=0,broken=false;try{want=localStorage.getItem('mlbb-music')!='off'}catch{}
 const loud=()=>ready&&st==1&&!yt.isMuted();
-const musUI=()=>{const on=want&&loud();$('mus').textContent=!EMB?'Play music on YouTube':broken?'Music unavailable':on?'Music on':want?'Tap to start music':'Music off';$('mus').setAttribute('aria-pressed',on)};
-const kick=()=>{if(!ready||broken||!want||loud())return;yt.unMute();yt.setVolume(60);yt.playVideo();setTimeout(musUI,400)};
+let boxOwns=false;const musUI=()=>{const on=want&&loud();$('mus').disabled=boxOwns;$('mus').textContent=boxOwns?'Music paused for the box':!EMB?'Play music on YouTube':broken?'Music unavailable':on?'Music on':want?'Tap to start music':'Music off';$('mus').setAttribute('aria-pressed',on)};
+const own=v=>{if(boxOwns==v)return;boxOwns=v;if(v){if(ready)yt.pauseVideo()}else kick();musUI()};
+const kick=()=>{if(!ready||broken||!want||boxOwns||loud())return;yt.unMute();yt.setVolume(60);yt.playVideo();setTimeout(musUI,400)};
 const setWant=v=>{want=v;try{localStorage.setItem('mlbb-music',v?'on':'off')}catch{}};
 $('mus').onclick=()=>{if(!EMB||broken){window.open('https://www.youtube.com/watch?v='+SONG,'_blank','noopener');return}
  if(want&&loud()){setWant(false);yt.pauseVideo()}else{setWant(true);kick();setTimeout(()=>{if(want&&!loud())$('player').scrollIntoView({block:'center'})},2500)}musUI()};
 // Browsers block sound until the first tap, so any tap starts it
-document.addEventListener('click',e=>{if(!e.target.closest('#mus'))kick()},true);
+document.addEventListener('click',e=>{if(!e.target.closest('#mus,#connect,#sure'))kick()},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 if(EMB){window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONG,playerVars:{playsinline:1,loop:1,playlist:SONG,rel:0},events:{
- onReady:()=>{ready=true;yt.getIframe().title='Together by S.T.U.N.';if(want){kick();setTimeout(()=>{if(want&&st!=1&&st!=3){yt.mute();yt.playVideo()}},2000)}musUI()},
- onStateChange:e=>{const was=st;st=e.data;if(st==0){yt.seekTo(0);yt.playVideo()}if(st==1){since=Date.now();if(!want)setWant(true)}
-  if(st==2&&was==1&&!document.hidden&&!yt.isMuted()&&Date.now()-since>3000)want=false;musUI()},
+ onReady:()=>{ready=true;yt.getIframe().title='Together by S.T.U.N.';if(want){kick();setTimeout(()=>{if(want&&!boxOwns&&st!=1&&st!=3){yt.mute();yt.playVideo()}},2000)}musUI()},
+ onStateChange:e=>{const was=st;st=e.data;if(st==0){yt.seekTo(0);yt.playVideo()}if(st==1){since=Date.now();if(boxOwns){yt.pauseVideo();return}if(!want)setWant(true)}
+  if(st==2&&was==1&&!boxOwns&&!document.hidden&&!yt.isMuted()&&Date.now()-since>3000)want=false;musUI()},
  onError:()=>{broken=true;musUI()}}})};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{broken=true;musUI()};document.head.append(s)}
 musUI();
@@ -278,7 +280,7 @@ const tick=n=>{raf=0;if(!box)return;const dt=Math.min(.04,(n-last)/1000||.016);l
  if(!held&&Math.hypot(tgt.x-pos.x,tgt.y-pos.y)<.4){pos={...tgt};trail=[];paint();return}paint(dx/dt,dy/dt);raf=requestAnimationFrame(tick)};
 const place=()=>{if(!box)return;tgt=fit(tgt);if(calmM.matches){pos={...tgt};paint();return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
 const shut=()=>{mini?.remove();mini=null;box?.setAttribute('aria-expanded','false')};
-const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState();floatIn();say('')};
+const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState();floatIn();vid.pause();own(false);showVid();say('')};
 let foes=[],dlane='';
 const edge=(x,e)=>{const f=(a,b)=>[...a.beats,...a.loses].find(y=>y[0]==b.id)?.[1],v=f(x,e),w=f(e,x);return v??(w==null?0:-w)};
 const draft=()=>{const E=foes.map(g=>by[g]).filter(Boolean),t=tier();return all.filter(h=>!foes.includes(h.id)&&(!dlane||h.lanes.includes(dlane))).map(h=>{const m=E.map(e=>[e,edge(h,e)]);return{h,m,v:score(h,t)+m.reduce((s,x)=>s+x[1],0)*1.5}}).sort((a,b)=>b.v-a.v).slice(0,5)};
@@ -306,28 +308,40 @@ const mkbox=p=>{if(box)return;tgt=fit(p||{x:document.documentElement.clientWidth
  box.onkeyup=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();clearTimeout(hold);hold=0;if(!used)tap()}};
  document.body.append(box);paint();place();store(tgt);conState()};
 // Picture-in-Picture: the only way a web page can float over other apps
-const vid=$('boxvid'),SITE='https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/#connection';vid.muted=true;
+const vid=$('boxvid'),SITE='https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/#connection';
 const out=()=>document.pictureInPictureElement==vid||vid.webkitPresentationMode=='picture-in-picture';
 const say=(m,link)=>{$('outstate').textContent=m;if(link){const a=document.createElement('a');a.href=SITE;a.target='_blank';a.rel='noopener';a.textContent='Open the website version';$('outstate').append(' ',a)}};
-let wantOut=true,trying=0;
-const FAIL=()=>{wantOut=false;self===top?say('This browser did not let the box float outside. On iPhone, use Safari.'):say('The box can only float outside in the website version. Open it in Safari.',true)};
-const again=()=>say('Tap anywhere on the page once more to float the box outside.');
-const floatOut=()=>{if(!box||out()||Date.now()-trying<900)return;trying=Date.now();const ios=vid.webkitSupportsPresentationMode?.('picture-in-picture');if(!ios&&!document.pictureInPictureEnabled)return FAIL();
- vid.play()?.catch(()=>{});
- const enter=()=>{if(!box||out())return;if(ios){vid.webkitSetPresentationMode('picture-in-picture');setTimeout(()=>{if(box&&!out())again()},1500)}else vid.requestPictureInPicture().then(()=>{if(!box)floatIn()},e=>e.name=='NotAllowedError'&&self===top?again():FAIL())};
- const go1=()=>{try{enter()}catch{again()}};vid.readyState>0?go1():vid.addEventListener('loadedmetadata',go1,{once:true})};
+let wantOut=true,trying=0,prep=false;
+const showVid=()=>{const on=(!!box||prep)&&location.hash=='#connection';vid.classList.toggle('show',on);vid.controls=on;$('vhelp').hidden=!(on&&box)};
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1,SAF=!IOS||/Version\/[\d.]+.*Safari/.test(UA)&&!/CriOS|FxiOS|EdgiOS|OPT\//.test(UA),HOME=!!navigator.standalone,WK=typeof vid.webkitSetPresentationMode=='function';
+const can=()=>{try{return WK?vid.webkitSupportsPresentationMode('picture-in-picture'):!!document.pictureInPictureEnabled}catch{return false}};
+const info=x=>{$('outinfo').textContent=`Details: ${IOS?'iOS '+(UA.match(/(?:OS |Version\/)([\d_.]+)/)?.[1]||'?').replace(/_/g,'.'):'not iPhone'}, ${HOME?'Home Screen app':SAF?'normal browser':'not Safari'}, video ${vid.readyState}${vid.paused?' paused':' playing'}, can float: ${can()?'yes':'no'}, floating: ${out()?'yes':'no'}${x?', '+x:''}`};
+const FAIL=x=>{wantOut=false;own(false);self!==top?say('The box can only float outside in the website version. Open it in Safari.',true):HOME?say('It cannot float from the Home Screen icon. Open this website in Safari instead.'):!SAF?say('This app does not let the box float. Copy the link and open it in Safari.'):say('This browser did not let the box float. Use the steps under the picture below.');info(x)};
+const again=x=>{say('Tap anywhere on the page once more to float the box outside.');info(x)};
+const wake2=()=>{vid.muted=false;if(vid.preload!='auto'){vid.preload='auto';if(!vid.readyState)vid.load()}vid.play()?.catch(()=>{})};
+// Safari only accepts this inside the tap itself, with the video already loaded
+const floatOut=()=>{if(!box||out()||Date.now()-trying<900)return;trying=Date.now();if(!WK&&!document.pictureInPictureEnabled)return FAIL('no support');
+ own(true);wake2();if(vid.readyState<1)return again('not loaded');
+ if(!can())return FAIL('refused');
+ try{if(WK){vid.webkitSetPresentationMode('picture-in-picture');setTimeout(()=>{if(box&&!out())again('no window')},1500)}
+ else vid.requestPictureInPicture().then(()=>{if(!box)floatIn()},e=>e.name=='NotAllowedError'&&self===top?again(e.name):FAIL(e.name))}catch(e){again(e.name)}};
 const floatIn=()=>{try{if(document.pictureInPictureElement==vid)document.exitPictureInPicture().catch(()=>{});else if(out())vid.webkitSetPresentationMode('inline')}catch{}};
-let wasOut=false;const moved=()=>{const o=out();if(o==wasOut)return;wasOut=o;if(o)return say('The box is floating. Leave the website and it stays on your screen.');
- vid.pause();if(!box)return;wantOut=false;say('The floating window is closed. Reload the page to float it again.');
+let wasOut=false;const moved=()=>{const o=out();if(o==wasOut)return;wasOut=o;if(o){own(true);say('The box is floating. Leave the website and it stays on your screen.');info();return}
+ vid.pause();own(false);if(!box)return;wantOut=false;say('The floating window is closed. Reload the page to float it again.');
  // closed while away from the page: remove the box here too
  if(document.hidden)setTimeout(()=>{if(document.hidden)unbox()},1000)};
+vid.addEventListener('pause',()=>{if(out()&&!document.hidden)vid.play().catch(()=>{})});
 for(const n of['enterpictureinpicture','leavepictureinpicture','webkitpresentationmodechanged'])vid.addEventListener(n,moved);
 vid.lastElementChild.addEventListener('error',()=>{if(box)say('The floating box file did not load. Reload the page and try again.')});
 // After a reload a browser needs one tap before anything may float
-document.addEventListener('click',e=>{if(box&&wantOut&&!e.target.closest('#yes'))floatOut()});
-const warm=()=>{if((box||location.hash=='#connection')&&vid.preload=='none'){vid.preload='auto';vid.load()}};addEventListener('hashchange',warm);warm();
+document.addEventListener('click',e=>{if(box&&wantOut&&!e.target.closest('#yes,#boxvid'))floatOut()});
+const warm=()=>{showVid();if((box||location.hash=='#connection')&&vid.preload=='none'){vid.preload='auto';vid.load()}};addEventListener('hashchange',warm);
 for(let i=0;i<16;i++){const e=document.createElement('i');e.className='e';e.style.cssText=`left:${(i*61.8)%100}%;animation-duration:${11+i*7%13}s;animation-delay:-${i*3.7%20}s;scale:${.5+i*3%7/8}`;$('sky').append(e)}
-$('connect').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();wantOut=true;mkbox();floatOut()};addEventListener('resize',place);
+const yesUI=()=>{const ok=vid.readyState>1;$('yes').disabled=!ok;$('yes').textContent=ok?'Yes, connect':'Getting the box ready…'};
+$('connect').onclick=()=>{prep=true;own(true);showVid();wake2();yesUI();setTimeout(()=>{$('yes').disabled=false;$('yes').textContent='Yes, connect'},8000);$('sure').showModal()};
+for(const n of['loadeddata','canplay'])vid.addEventListener(n,yesUI);
+$('sure').onclose=()=>{prep=false;if(!box){vid.pause();own(false)}showVid()};$('no').onclick=()=>$('sure').close();
+$('yes').onclick=()=>{wantOut=true;trying=0;mkbox();floatOut();$('sure').close()};addEventListener('resize',place);
 try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(s.x)&&isFinite(s.y))mkbox({x:+s.x,y:+s.y})}catch{}
 warm();if(box)again();
 conState();

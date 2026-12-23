@@ -3,7 +3,7 @@
 <title>MLBB-GUIDE-BOOK</title>
 <meta name="claude:search" content="A Mobile Legends: Bang Bang hero reference covering all 134 heroes one at a time. Search or filter by role and lane, open a hero to see button-by-button combos, skills, counters, partners and a popular build, then tick the hero off as learned. It has a floating helper box you can drag, with picks, bans, combos, counters, builds, skills, real gameplay videos for every hero, team picks, hero comparison, a quiz and notes, and a tutorial video. A finder suggests heroes for your rank and stars, and an AI chat answers questions about the game. Skill icons light up in order when a combo is played. Navy, bright blue and gold with hero portraits. Also known as a hero guide, counter list or combo sheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="heroes.json?v=6" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="heroes.json?v=7" as="fetch" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#071f20);--ink:light-dark(#0b2627,#e9f5f2);--dim:light-dark(#48605f,#a3bfbb);--line:light-dark(#d3dfdc,#1f4142);--soft:light-dark(#e6f2ef,#0e2e2f);--top:#0b4446;--hot:light-dark(#c8234a,#ff7d98);--btn:light-dark(#0b4446,#16595b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -267,7 +267,7 @@ const SONG='3QR1crBsHgc',EMB=self===top&&location.protocol.startsWith('http');
 let want=true,yt=null,ready=false,st=-1,since=0,broken=false;try{want=localStorage.getItem('mlbb-music')!='off'}catch{}
 const loud=()=>ready&&st==1&&!yt.isMuted();
 let quietNow=false;const musUI=()=>{const on=want&&loud();$('mus').disabled=quietNow;$('mus').textContent=quietNow?'Music paused for the video':!EMB?'Play music on YouTube':broken?'Music unavailable':on?'Music on':want?'Tap to start music':'Music off';$('mus').setAttribute('aria-pressed',on)};
-const own=v=>{if(quietNow==v)return;quietNow=v;if(v){if(ready)yt.pauseVideo()}else kick();musUI()};
+const own=v=>{if(quietNow==v)return;quietNow=v;if(v){if(ready)yt.pauseVideo()}else{kick();setTimeout(kick,700)}musUI()};
 const kick=()=>{if(!ready||broken||!want||quietNow||loud())return;yt.unMute();yt.setVolume(60);yt.playVideo();setTimeout(musUI,400)};
 const setWant=v=>{want=v;try{localStorage.setItem('mlbb-music',v?'on':'off')}catch{}};
 $('mus').onclick=()=>{if(!EMB||broken){window.open('https://www.youtube.com/watch?v='+SONG,'_blank','noopener');return}
@@ -375,7 +375,7 @@ try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(
 conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
 // Safari can keep an old copy of this page, so check for a newer one
-const V='6';const fresh=()=>{if(!EMB||document.hidden||!tut.paused||document.querySelector('.reel iframe'))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(!/^\d+$/.test(x)||+x<=+V||new URLSearchParams(location.search).get('v')==x)return;location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{})};fresh();document.addEventListener('visibilitychange',fresh);
+const V='7';const fresh=()=>{if(!EMB||document.hidden||!tut.paused||document.querySelector('.reel iframe'))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(!/^\d+$/.test(x)||+x<=+V||new URLSearchParams(location.search).get('v')==x)return;location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{})};fresh();document.addEventListener('visibilitychange',fresh);
 const load=()=>{$('prog').textContent='Loading heroes…';fetch('heroes.json'+(EMB?'?v='+V:'')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]))},()=>{const b=document.createElement('button');b.textContent='Try again';b.style.cssText='width:auto;margin-left:10px';b.onclick=load;$('prog').replaceChildren('The heroes did not load.',b)}).then(()=>{if(!all.length)return;list();route();drawM()})};load();
 }
 </script></body></html>

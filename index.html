@@ -93,7 +93,7 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 #box{left:0;top:0;will-change:transform}#box svg{border-radius:12px}#box.held{cursor:grabbing;box-shadow:0 14px 34px #000c,0 0 26px #ffd36b88}
 .ghost{position:fixed;left:0;top:0;z-index:58;width:64px;height:64px;border-radius:14px;background:#5f9dff;pointer-events:none;opacity:0}
 #boxvid{position:fixed;left:0;bottom:0;width:8px;height:8px;opacity:.02;pointer-events:none;z-index:1}
-#outstate{color:var(--ink)}#outside{margin-top:8px}
+#outstate{color:var(--ink)}
 </style></head><body>
 <div id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="r"></i><i class="v"></i></div>
 <header><h1>MLBB hero book</h1><p id="prog">Loading heroes…</p>
@@ -112,8 +112,8 @@ header{background:linear-gradient(#1c3f9680,#0f215699)}footer{background:#0b173b
 <section class="view" id="ask-ai" hidden><h2>Ask the AI</h2><p>Ask about heroes, counters, combos, builds and strategy. It only answers Mobile Legends questions, and it can be wrong, so check anything important in game.</p>
 <div id="log" aria-live="polite"></div><div class="ideas" id="ideas"></div><form class="ask" id="askform"><input id="q" maxlength="600" autocomplete="off" aria-label="Your question" placeholder="Who counters Fanny?"><button class="go wide" id="send">Ask</button></form><p class="note" id="ainote"></p></section>
 <section class="view" id="connection" hidden><h2>Connection</h2><p>Connect turns on a floating box. Drag it and it glides. Press and hold it to open the pick helper: add the enemy heroes and your lane, and it ranks the best heroes to pick. Tap it twice to remove it.</p>
-<button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p><h3>Float over other apps (optional)</h3><p>iPhones only let a website float a video over other apps. This shows the icon as a small video window, larger than the box on this page. Pinch it to make it smaller.</p><button class="go wide" id="outside">Float outside the website</button><p id="outstate" aria-live="polite"></p><p class="note">Outside the website, drag the box with your finger and press its X to close it. It shows the icon only. It does not link to your MLBB account or change the game.</p></section>
-<dialog id="sure" aria-labelledby="sureh"><h2 id="sureh">Are you sure?</h2><p>This puts the floating box on this page. You can remove it any time with two quick taps.</p><div><button class="go" id="yes">Yes, connect</button><button id="no">No</button></div></dialog>
+<button class="go wide" id="connect">Connect</button><p class="note" id="constate" aria-live="polite"></p><p id="outstate" aria-live="polite"></p><p class="note">When you connect, the box also opens in a small floating window, so it is already there when you leave the website. Outside the website, tap that window once and then tap its X to remove it. It shows the icon only, and does not link to your MLBB account or change the game.</p></section>
+<dialog id="sure" aria-labelledby="sureh"><h2 id="sureh">Are you sure?</h2><p>The box will stay on this page and float on your screen when you leave it. Tap it twice here to remove it.</p><div><button class="go" id="yes">Yes, connect</button><button id="no">No</button></div></dialog>
 <video id="boxvid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="box.mp4" type="video/mp4"><source src="box.webm" type="video/webm"></video>
 <div id="player"><p>Music: <a href="https://www.youtube.com/watch?v=3QR1crBsHgc" target="_blank" rel="noopener">Together by S.T.U.N.</a>, by Mobile Legends: Bang Bang on YouTube</p><div id="yt"></div></div>
 <footer><p>Win, pick and ban rates cover all ranks, measured 22 December 2026 on patch 2.2.38. Rates for rarely picked heroes swing more. Matchup points show how far win rate moves against, or alongside, that hero.</p>
@@ -278,7 +278,7 @@ const tick=n=>{raf=0;if(!box)return;const dt=Math.min(.04,(n-last)/1000||.016);l
  if(!held&&Math.hypot(tgt.x-pos.x,tgt.y-pos.y)<.4){pos={...tgt};trail=[];paint();return}paint(dx/dt,dy/dt);raf=requestAnimationFrame(tick)};
 const place=()=>{if(!box)return;tgt=fit(tgt);if(calmM.matches){pos={...tgt};paint();return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
 const shut=()=>{mini?.remove();mini=null;box?.setAttribute('aria-expanded','false')};
-const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState()};
+const unbox=()=>{shut();box?.remove();box=null;for(const g of ghosts)g.remove();ghosts=[];cancelAnimationFrame(raf);raf=0;held=false;store(null);conState();floatIn();say('')};
 let foes=[],dlane='';
 const edge=(x,e)=>{const f=(a,b)=>[...a.beats,...a.loses].find(y=>y[0]==b.id)?.[1],v=f(x,e),w=f(e,x);return v??(w==null?0:-w)};
 const draft=()=>{const E=foes.map(g=>by[g]).filter(Boolean),t=tier();return all.filter(h=>!foes.includes(h.id)&&(!dlane||h.lanes.includes(dlane))).map(h=>{const m=E.map(e=>[e,edge(h,e)]);return{h,m,v:score(h,t)+m.reduce((s,x)=>s+x[1],0)*1.5}}).sort((a,b)=>b.v-a.v).slice(0,5)};
@@ -309,21 +309,27 @@ const mkbox=p=>{if(box)return;tgt=fit(p||{x:document.documentElement.clientWidth
 const vid=$('boxvid'),SITE='https://nuladarichdenver6-rgb.github.io/mlbb-hero-book/#connection';vid.muted=true;
 const out=()=>document.pictureInPictureElement==vid||vid.webkitPresentationMode=='picture-in-picture';
 const say=(m,link)=>{$('outstate').textContent=m;if(link){const a=document.createElement('a');a.href=SITE;a.target='_blank';a.rel='noopener';a.textContent='Open the website version';$('outstate').append(' ',a)}};
-const outUI=()=>{$('outside').textContent=out()?'Bring the box back':'Float outside the website'};
-const FAIL=()=>self===top?say('This browser did not allow the floating box. On iPhone, open this page in Safari and tap the button again.'):say('Floating outside is blocked here. Use the website version in Safari.',true);
-const floatOut=()=>{const ios=vid.webkitSupportsPresentationMode?.('picture-in-picture');if(!ios&&!document.pictureInPictureEnabled)return FAIL();
- say('Starting the floating box…');const pl=vid.play();pl?.catch(()=>{});
- const enter=()=>{if(ios){vid.webkitSetPresentationMode('picture-in-picture');setTimeout(()=>{if(!out())say('Almost ready. Tap "Float outside the website" once more.')},1500)}else vid.requestPictureInPicture().catch(e=>e.name=='NotAllowedError'&&self===top?say('Almost ready. Tap "Float outside the website" once more.'):FAIL())};
- try{if(vid.readyState>0)enter();else{vid.addEventListener('loadedmetadata',()=>{try{enter()}catch{FAIL()}},{once:true})}}catch{FAIL()}};
-const floatIn=()=>{try{document.pictureInPictureElement?document.exitPictureInPicture():vid.webkitSetPresentationMode('inline')}catch{}};
-const moved=()=>{outUI();if(out())say('The box is floating. Leave the website or open another app and it stays on screen.');else{vid.pause();say('The floating box is closed.')}};
+let wantOut=true,trying=0;
+const FAIL=()=>{wantOut=false;self===top?say('This browser did not let the box float outside. On iPhone, use Safari.'):say('The box can only float outside in the website version. Open it in Safari.',true)};
+const again=()=>say('Tap anywhere on the page once more to float the box outside.');
+const floatOut=()=>{if(!box||out()||Date.now()-trying<900)return;trying=Date.now();const ios=vid.webkitSupportsPresentationMode?.('picture-in-picture');if(!ios&&!document.pictureInPictureEnabled)return FAIL();
+ vid.play()?.catch(()=>{});
+ const enter=()=>{if(!box||out())return;if(ios){vid.webkitSetPresentationMode('picture-in-picture');setTimeout(()=>{if(box&&!out())again()},1500)}else vid.requestPictureInPicture().then(()=>{if(!box)floatIn()},e=>e.name=='NotAllowedError'&&self===top?again():FAIL())};
+ const go1=()=>{try{enter()}catch{again()}};vid.readyState>0?go1():vid.addEventListener('loadedmetadata',go1,{once:true})};
+const floatIn=()=>{try{if(document.pictureInPictureElement==vid)document.exitPictureInPicture().catch(()=>{});else if(out())vid.webkitSetPresentationMode('inline')}catch{}};
+let wasOut=false;const moved=()=>{const o=out();if(o==wasOut)return;wasOut=o;if(o)return say('The box is floating. Leave the website and it stays on your screen.');
+ vid.pause();if(!box)return;wantOut=false;say('The floating window is closed. Reload the page to float it again.');
+ // closed while away from the page: remove the box here too
+ if(document.hidden)setTimeout(()=>{if(document.hidden)unbox()},1000)};
 for(const n of['enterpictureinpicture','leavepictureinpicture','webkitpresentationmodechanged'])vid.addEventListener(n,moved);
-vid.lastElementChild.addEventListener('error',()=>say('The floating box file did not load. Reload the page and try again.'));
-$('outside').onclick=()=>out()?floatIn():floatOut();
-const warm=()=>{if(location.hash=='#connection'&&vid.preload=='none'){vid.preload='auto';vid.load()}};addEventListener('hashchange',warm);warm();
+vid.lastElementChild.addEventListener('error',()=>{if(box)say('The floating box file did not load. Reload the page and try again.')});
+// After a reload a browser needs one tap before anything may float
+document.addEventListener('click',e=>{if(box&&wantOut&&!e.target.closest('#yes'))floatOut()});
+const warm=()=>{if((box||location.hash=='#connection')&&vid.preload=='none'){vid.preload='auto';vid.load()}};addEventListener('hashchange',warm);warm();
 for(let i=0;i<16;i++){const e=document.createElement('i');e.className='e';e.style.cssText=`left:${(i*61.8)%100}%;animation-duration:${11+i*7%13}s;animation-delay:-${i*3.7%20}s;scale:${.5+i*3%7/8}`;$('sky').append(e)}
-$('connect').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();mkbox()};addEventListener('resize',place);
+$('connect').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();wantOut=true;mkbox();floatOut()};addEventListener('resize',place);
 try{const s=JSON.parse(localStorage.getItem('mlbb-box')||'null');if(s&&isFinite(s.x)&&isFinite(s.y))mkbox({x:+s.x,y:+s.y})}catch{}
+warm();if(box)again();
 conState();
 window.claude?.hot?.snapshot?.(()=>({chat:busy?chat.slice(0,-2):chat,q:$('q').value}));window.claude?.hot?.ready?.(d=>{if(Array.isArray(d?.chat)&&!chat.length){chat=d.chat;$('q').value=d.q||'';drawC()}});
 fetch('heroes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{all=d;by=Object.fromEntries(d.map(h=>[h.id,h]));done=new Set([...done].filter(g=>by[g]));route()})
